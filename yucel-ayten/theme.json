@@ -1,0 +1,132 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/theme.json",
+	"version": 3,
+	"settings": {
+		"appearanceTools": true,
+		"useRootPaddingAwareAlignments": false,
+		"layout": {
+			"contentSize": "760px",
+			"wideSize": "1320px"
+		},
+		"color": {
+			"defaultPalette": false,
+			"defaultGradients": false,
+			"defaultDuotone": false,
+			"custom": false,
+			"customGradient": false,
+			"palette": [
+				{ "slug": "kagit", "name": "Parşömen", "color": "#efe5d0" },
+				{ "slug": "kagit-koyu", "name": "Parşömen koyu", "color": "#e8dcc4" },
+				{ "slug": "kagit-kenar", "name": "Kâğıt kenarı", "color": "#d6c7a8" },
+				{ "slug": "murekkep", "name": "Mürekkep laciverti", "color": "#1d2731" },
+				{ "slug": "murekkep-soluk", "name": "Soluk mürekkep", "color": "#5f574a" },
+				{ "slug": "bronz", "name": "Bronz", "color": "#7d5e28" },
+				{ "slug": "altin", "name": "Altın", "color": "#cdaf73" },
+				{ "slug": "altin-koyu", "name": "Koyu altın", "color": "#a98952" },
+				{ "slug": "ceviz", "name": "Ceviz", "color": "#342720" },
+				{ "slug": "bordo", "name": "Bordo", "color": "#6e2422" },
+				{ "slug": "kase", "name": "Kaşe moru", "color": "#43407a" }
+			]
+		},
+		"typography": {
+			"customFontSize": false,
+			"fluid": true,
+			"defaultFontSizes": false,
+			"fontFamilies": [
+				{ "slug": "baslik", "name": "Cormorant Garamond", "fontFamily": "\"Cormorant Garamond\", \"EB Garamond\", Georgia, serif" },
+				{ "slug": "etiket", "name": "Marcellus", "fontFamily": "Marcellus, \"Cormorant Garamond\", Georgia, serif" },
+				{ "slug": "govde", "name": "Source Serif 4", "fontFamily": "\"Source Serif 4\", Georgia, serif" },
+				{ "slug": "mono", "name": "IBM Plex Mono", "fontFamily": "\"IBM Plex Mono\", ui-monospace, Menlo, monospace" }
+			],
+			"fontSizes": [
+				{ "slug": "kucuk", "name": "Küçük", "size": "15px", "fluid": false },
+				{ "slug": "govde", "name": "Gövde", "size": "18px", "fluid": false },
+				{ "slug": "giris", "name": "Giriş", "size": "22px", "fluid": false },
+				{ "slug": "alinti", "name": "Alıntı", "size": "32px", "fluid": false },
+				{ "slug": "h3", "name": "Ara başlık", "size": "28px", "fluid": false },
+				{ "slug": "h2", "name": "Bölüm başlığı", "size": "clamp(32px, 4vw, 48px)", "fluid": false },
+				{ "slug": "sayfa", "name": "Sayfa başlığı", "size": "clamp(44px, 6vw, 72px)", "fluid": false },
+				{ "slug": "dev", "name": "Açılış", "size": "clamp(56px, 8vw, 112px)", "fluid": false }
+			]
+		},
+		"spacing": {
+			"units": [ "px", "rem", "%", "vw" ],
+			"spacingSizes": [
+				{ "slug": "10", "name": "4", "size": "4px" },
+				{ "slug": "20", "name": "8", "size": "8px" },
+				{ "slug": "30", "name": "16", "size": "16px" },
+				{ "slug": "40", "name": "24", "size": "24px" },
+				{ "slug": "50", "name": "32", "size": "32px" },
+				{ "slug": "60", "name": "48", "size": "48px" },
+				{ "slug": "70", "name": "64", "size": "64px" },
+				{ "slug": "80", "name": "96", "size": "96px" },
+				{ "slug": "90", "name": "128", "size": "128px" }
+			]
+		},
+		"custom": {
+			"hareket": {
+				"mikro": "180ms",
+				"kisa": "320ms",
+				"belirme": "800ms",
+				"sayfa": "520ms",
+				"imza": "1400ms",
+				"sira": "80ms",
+				"egri-kagit": "cubic-bezier(0.22, 1, 0.36, 1)",
+				"egri-katlama": "cubic-bezier(0.65, 0, 0.35, 1)",
+				"egri-murekkep": "cubic-bezier(0.5, 0, 0.1, 1)"
+			},
+			"golge": {
+				"baski": "4px 4px 0 #1d2731",
+				"kagit": "0 1px 0 rgba(29,39,49,.06), 0 12px 24px -12px rgba(52,39,32,.35)"
+			}
+		},
+		"blocks": {
+			"core/button": { "border": { "radius": false } }
+		}
+	},
+	"styles": {
+		"color": { "background": "var(--wp--preset--color--kagit)", "text": "var(--wp--preset--color--murekkep)" },
+		"typography": {
+			"fontFamily": "var(--wp--preset--font-family--govde)",
+			"fontSize": "var(--wp--preset--font-size--govde)",
+			"lineHeight": "1.65"
+		},
+		"spacing": { "blockGap": "24px", "padding": { "left": "0", "right": "0" } },
+		"elements": {
+			"link": {
+				"color": { "text": "var(--wp--preset--color--murekkep)" },
+				":hover": { "color": { "text": "var(--wp--preset--color--bronz)" } }
+			},
+			"heading": {
+				"typography": { "fontFamily": "var(--wp--preset--font-family--baslik)", "fontWeight": "500", "lineHeight": "1.1" },
+				"color": { "text": "var(--wp--preset--color--murekkep)" }
+			},
+			"h1": { "typography": { "fontSize": "var(--wp--preset--font-size--sayfa)", "lineHeight": "1" } },
+			"h2": { "typography": { "fontSize": "var(--wp--preset--font-size--h2)", "lineHeight": "1.08" } },
+			"h3": { "typography": { "fontSize": "var(--wp--preset--font-size--h3)", "lineHeight": "1.2" } },
+			"button": {
+				"color": { "background": "var(--wp--preset--color--kagit)", "text": "var(--wp--preset--color--murekkep)" },
+				"border": { "width": "1.5px", "style": "solid", "color": "var(--wp--preset--color--murekkep)", "radius": "0" },
+				"typography": { "fontFamily": "var(--wp--preset--font-family--govde)", "fontSize": "16px" },
+				"shadow": "var(--wp--custom--golge--baski)"
+			}
+		},
+		"blocks": {
+			"core/quote": {
+				"typography": { "fontFamily": "var(--wp--preset--font-family--baslik)", "fontStyle": "italic", "fontSize": "var(--wp--preset--font-size--alinti)", "lineHeight": "1.3" },
+				"border": { "left": { "color": "var(--wp--preset--color--altin-koyu)", "width": "2px", "style": "solid" } },
+				"spacing": { "padding": { "left": "24px" } }
+			},
+			"core/separator": { "color": { "text": "var(--wp--preset--color--kagit-kenar)" } }
+		}
+	},
+	"customTemplates": [
+		{ "name": "ekip-uye", "title": "Ekip üyesi", "postTypes": [ "page" ] },
+		{ "name": "calisma-alani", "title": "Çalışma alanı", "postTypes": [ "page" ] },
+		{ "name": "sade", "title": "Sade sayfa (yasal metinler)", "postTypes": [ "page" ] }
+	],
+	"templateParts": [
+		{ "name": "header", "title": "Başlık", "area": "header" },
+		{ "name": "footer", "title": "Alt bilgi", "area": "footer" }
+	]
+}

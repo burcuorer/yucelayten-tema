@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Yücel Ayten Hukuk Bürosu — Ana sayfa taslağı</title>
+<style>
+  /* Taslak: fontlar temada yerel dosya olarak gömülecek. Burada sistemdeki klasik serifler yedek olarak kullanılıyor. */
+  :root{
+    --ceviz:#2a1d15; --ceviz-2:#3a2a1f; --konyak:#8b5a34; --konyak-acik:#b07b4f;
+    --krem:#f3ead9; --kagit:#faf6ee; --murekkep:#1e2838; --altin:#b09a66;
+    --metin:#2b2420; --soluk:#6e6258; --cizgi:#ddd0b9;
+    --baslik:"Cormorant Garamond","EB Garamond","Hoefler Text",Baskerville,Georgia,serif;
+    --govde:"Source Serif 4","Iowan Old Style",Charter,Georgia,serif;
+    --olcek:min(1180px, 100% - 48px);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:var(--govde);color:var(--metin);background:var(--kagit);font-size:18px;line-height:1.65;
+    background-image:radial-gradient(rgba(120,90,50,.045) 1px,transparent 1px);background-size:3px 3px}
+  a{color:inherit}
+  .kap{width:var(--olcek);margin-inline:auto}
+  h1,h2,h3{font-family:var(--baslik);font-weight:500;line-height:1.1;color:var(--murekkep)}
+  .ust-etiket{font:600 12px/1 var(--govde);letter-spacing:.22em;text-transform:uppercase;color:var(--konyak)}
+  .ayrac{display:flex;align-items:center;gap:14px;color:var(--altin)}
+  .ayrac::before,.ayrac::after{content:"";height:1px;flex:1;background:currentColor;opacity:.55}
+
+  /* Üst bilgi */
+  header{position:absolute;inset:0 0 auto;z-index:5;color:var(--krem)}
+  header .kap{display:flex;align-items:center;justify-content:space-between;padding:26px 0}
+  .logo{display:flex;flex-direction:column;text-decoration:none;line-height:1}
+  .logo b{font:500 26px/1 var(--baslik);letter-spacing:.14em;text-transform:uppercase}
+  .logo span{font-size:11px;letter-spacing:.34em;text-transform:uppercase;opacity:.8;margin-top:7px}
+  nav ul{display:flex;gap:30px;list-style:none;font-size:15px}
+  nav a{text-decoration:none;opacity:.88;padding-bottom:4px;border-bottom:1px solid transparent}
+  nav a:hover,nav a[aria-current]{opacity:1;border-color:var(--altin)}
+  .tel-ust{font-size:15px;text-decoration:none;border:1px solid rgba(243,234,217,.45);padding:9px 16px}
+
+  /* Kapak */
+  .kapak{position:relative;min-height:88vh;display:flex;align-items:flex-end;color:var(--krem);
+    background:var(--ceviz) url(../assets/images/ana-sayfa-kutuphane.jpg) center/cover no-repeat}
+  .kapak::before{content:"";position:absolute;inset:0;
+    background:linear-gradient(90deg,rgba(26,18,13,.92) 0%,rgba(26,18,13,.72) 42%,rgba(26,18,13,.15) 75%),
+               linear-gradient(0deg,rgba(26,18,13,.55),transparent 40%)}
+  .kapak .kap{position:relative;padding:150px 0 96px}
+  .kapak .ust-etiket{color:var(--altin)}
+  .kapak h1{color:var(--krem);font-size:clamp(44px,6.2vw,84px);margin:22px 0 22px;max-width:12ch}
+  .kapak h1 em{font-style:italic;color:#e4cfa6}
+  .kapak p{max-width:50ch;font-size:19px;opacity:.9}
+  .dugmeler{display:flex;gap:14px;margin-top:36px;flex-wrap:wrap}
+  .dugme{display:inline-block;padding:14px 26px;font:500 15px/1 var(--govde);letter-spacing:.04em;text-decoration:none;border:1px solid var(--altin)}
+  .dugme.dolu{background:var(--altin);color:var(--ceviz)}
+  .dugme.dolu:hover{background:#c4ad78}
+  .dugme.bos{color:var(--krem)}
+  .yil{position:absolute;right:0;bottom:96px;text-align:right;font-family:var(--baslik);color:var(--krem)}
+  .yil b{display:block;font-size:110px;font-weight:400;line-height:.9;opacity:.92}
+  .yil span{font-size:13px;letter-spacing:.3em;text-transform:uppercase;color:var(--altin);font-family:var(--govde)}
+
+  /* Büro */
+  .buro{padding:120px 0}
+  .buro .kap{display:grid;grid-template-columns:5fr 6fr;gap:80px;align-items:center}
+  .foto{position:relative}
+  .foto img{width:100%;aspect-ratio:4/5;object-fit:cover;object-position:50% 30%;display:block;filter:sepia(.12) saturate(.92)}
+  .foto::after{content:"";position:absolute;inset:18px -18px -18px 18px;border:1px solid var(--altin);z-index:-1}
+  .foto figcaption{font-size:14px;color:var(--soluk);margin-top:30px;font-style:italic}
+  .buro h2{font-size:clamp(36px,4vw,54px);margin:18px 0 26px}
+  .buro p+p{margin-top:16px}
+  .kunye{display:grid;grid-template-columns:repeat(3,1fr);margin-top:40px;border-top:1px solid var(--cizgi)}
+  .kunye div{padding:20px 18px 0 0}
+  .kunye b{display:block;font:500 30px/1.1 var(--baslik);color:var(--konyak)}
+  .kunye span{font-size:14px;color:var(--soluk)}
+  .metin-bag{display:inline-block;margin-top:34px;color:var(--konyak);text-decoration:none;border-bottom:1px solid var(--konyak-acik);padding-bottom:3px}
+
+  /* Alanlar */
+  .alanlar{background:var(--krem);padding:110px 0;border-block:1px solid var(--cizgi)}
+  .bolum-bas{display:flex;justify-content:space-between;align-items:end;gap:40px;margin-bottom:54px}
+  .bolum-bas h2{font-size:clamp(34px,3.6vw,50px);margin-top:16px}
+  .bolum-bas p{max-width:44ch;color:var(--soluk)}
+  .one{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+  .kart{background:var(--kagit);border:1px solid var(--cizgi);padding:44px 40px 40px;position:relative}
+  .kart::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--konyak)}
+  .kart .no{font:italic 400 18px/1 var(--baslik);color:var(--altin)}
+  .kart h3{font-size:34px;margin:12px 0 14px}
+  .kart p{color:#4a3f37}
+  .kart ul{margin-top:20px;list-style:none;display:flex;flex-wrap:wrap;gap:8px}
+  .kart li{font-size:13px;border:1px solid var(--cizgi);padding:5px 11px;color:var(--soluk)}
+  .diger{margin-top:28px;display:flex;flex-wrap:wrap;gap:0;border-top:1px solid var(--cizgi);border-bottom:1px solid var(--cizgi)}
+  .diger span{padding:16px 22px 16px 0;margin-right:22px;font-family:var(--baslik);font-size:21px;color:var(--murekkep);position:relative}
+  .diger span:not(:last-child)::after{content:"·";position:absolute;right:-14px;color:var(--altin)}
+  .diger-not{font-size:14px;color:var(--soluk);margin-top:14px}
+
+  /* Arabuluculuk */
+  .arabulucu{display:grid;grid-template-columns:1fr 1fr;min-height:560px;background:var(--murekkep);color:var(--krem)}
+  .arabulucu .gorsel{background:url(../assets/images/arabuluculuk-odasi.jpg) center/cover;filter:sepia(.1)}
+  .arabulucu .ic{padding:96px 8vw 96px 72px;display:flex;flex-direction:column;justify-content:center}
+  .arabulucu .ust-etiket{color:var(--altin)}
+  .arabulucu h2{color:var(--krem);font-size:clamp(34px,3.6vw,50px);margin:18px 0 22px}
+  .arabulucu p{opacity:.88;max-width:46ch}
+  .adimlar{list-style:none;margin-top:34px;counter-reset:a;border-top:1px solid rgba(176,154,102,.35)}
+  .adimlar li{counter-increment:a;display:flex;gap:18px;padding:14px 0;border-bottom:1px solid rgba(176,154,102,.35);font-size:16px}
+  .adimlar li::before{content:counter(a,upper-roman);font:italic 18px/1.4 var(--baslik);color:var(--altin);min-width:28px}
+  .arabulucu .metin-bag{color:#e4cfa6;border-color:var(--altin)}
+  .yer-tutucu{background:rgba(176,154,102,.18);padding:1px 6px;font-size:.9em;color:#e4cfa6}
+
+  /* İletişim çağrısı */
+  .iletisim{padding:110px 0 100px;text-align:center}
+  .iletisim h2{font-size:clamp(36px,4vw,56px);margin:18px auto 18px;max-width:18ch}
+  .iletisim>.kap>p{color:var(--soluk);max-width:56ch;margin:0 auto}
+  .bilgi{display:grid;grid-template-columns:repeat(3,1fr);margin:56px 0 44px;border-top:1px solid var(--cizgi);border-bottom:1px solid var(--cizgi);text-align:left}
+  .bilgi div{padding:30px 30px}
+  .bilgi div+div{border-left:1px solid var(--cizgi)}
+  .bilgi small{display:block;font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--konyak);margin-bottom:10px}
+  .bilgi b{font:500 24px/1.25 var(--baslik);color:var(--murekkep);display:block}
+  .bilgi span{font-size:15px;color:var(--soluk)}
+  .iletisim .dugme.dolu{background:var(--murekkep);border-color:var(--murekkep);color:var(--krem)}
+  .iletisim .dugme.bos{color:var(--murekkep);border-color:var(--murekkep)}
+
+  /* Alt bilgi */
+  footer{background:var(--ceviz);color:#cdbfa8;font-size:15px;border-top:4px solid var(--konyak)}
+  footer .kap{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:60px;padding:70px 0 50px}
+  footer .logo b{color:var(--krem)}
+  footer h4{font:600 12px/1 var(--govde);letter-spacing:.2em;text-transform:uppercase;color:var(--altin);margin-bottom:18px}
+  footer ul{list-style:none;display:grid;gap:9px}
+  footer a{text-decoration:none}
+  footer a:hover{color:var(--krem)}
+  .alt-satir{border-top:1px solid rgba(205,191,168,.18)}
+  .alt-satir .kap{display:flex;justify-content:space-between;padding:22px 0;grid-template-columns:none;font-size:13px;opacity:.75}
+  .feragat{font-size:13px;opacity:.7;margin-top:18px;max-width:42ch}
+
+  /* Taslak notu */
+  .taslak{position:fixed;left:16px;bottom:16px;z-index:20;background:#fff8e6;color:#5a4426;border:1px solid #e2cf9f;font:13px/1.45 -apple-system,system-ui,sans-serif;padding:10px 14px;max-width:320px;box-shadow:0 6px 20px rgba(0,0,0,.12)}
+
+  @media (max-width:900px){
+    nav,.tel-ust,.yil{display:none}
+    .buro .kap,.one,.arabulucu,footer .kap,.bilgi{grid-template-columns:1fr}
+    .buro .kap{gap:56px}.arabulucu .gorsel{min-height:300px}.arabulucu .ic{padding:64px 24px}
+    .bilgi div+div{border-left:0;border-top:1px solid var(--cizgi)}
+    .bolum-bas{flex-direction:column;align-items:start}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="kap">
+    <a class="logo" href="#"><b>Yücel Ayten</b><span>Hukuk Bürosu</span></a>
+    <nav aria-label="Ana menü"><ul>
+      <li><a href="#" aria-current="page">Ana Sayfa</a></li>
+      <li><a href="#">Hakkımızda</a></li>
+      <li><a href="#">Çalışma Alanları</a></li>
+      <li><a href="#">Arabuluculuk</a></li>
+      <li><a href="#">Makaleler</a></li>
+      <li><a href="#">İletişim</a></li>
+    </ul></nav>
+    <a class="tel-ust" href="tel:+902122965939">0212 296 59 39</a>
+  </div>
+</header>
+
+<section class="kapak">
+  <div class="kap">
+    <div class="ust-etiket">Şişli · İstanbul</div>
+    <h1>Hukuki süreçlerde <em>sakin ve özenli</em> bir yol arkadaşlığı</h1>
+    <p>Yücel Ayten Hukuk Bürosu, 1990'dan bu yana bireylere ve kurumlara avukatlık ve hukuki danışmanlık hizmeti vermektedir.</p>
+    <div class="dugmeler">
+      <a class="dugme dolu" href="#iletisim">Randevu için iletişim</a>
+      <a class="dugme bos" href="#alanlar">Çalışma alanları</a>
+    </div>
+    <div class="yil"><b>1990</b><span>'dan bu yana</span></div>
+  </div>
+</section>
+
+<section class="buro">
+  <div class="kap">
+    <figure class="foto">
+      <img src="../assets/images/yucel-ayten-ofis.jpg" alt="Av. Yücel Ayten, bürosunda">
+      <figcaption>Av. Yücel Ayten</figcaption>
+    </figure>
+    <div>
+      <div class="ust-etiket">Büro</div>
+      <h2>Otuz beş yılı aşkın meslek birikimi</h2>
+      <p>Av. Yücel Ayten, Marmara Üniversitesi Hukuk Fakültesi'nden mezun olmuş ve Kasım 1990'dan bu yana serbest avukat olarak çalışmaktadır. Ocak 2025'ten itibaren arabulucu olarak da görev yapmaktadır.</p>
+      <p>Büro, her dosyayı kendine özgü koşullarıyla ele alır; müvekkillerini süreç hakkında açık ve anlaşılır biçimde bilgilendirmeyi esas alır.</p>
+      <div class="kunye">
+        <div><b>1990</b><span>Serbest avukatlık</span></div>
+        <div><b>2025</b><span>Arabuluculuk</span></div>
+        <div><b>Şişli</b><span>Abide-i Hürriyet Cad.</span></div>
+      </div>
+      <a class="metin-bag" href="#">Hakkımızda →</a>
+    </div>
+  </div>
+</section>
+
+<section class="alanlar" id="alanlar">
+  <div class="kap">
+    <div class="bolum-bas">
+      <div>
+        <div class="ust-etiket">Çalışma alanları</div>
+        <h2>Ağırlıklı çalışılan alanlar</h2>
+      </div>
+      <p>Büronun çalışmalarında sağlık hukuku ve sigorta hukuku öne çıkmaktadır. Diğer alanlara ilişkin bilgi Çalışma Alanları sayfasında yer alır.</p>
+    </div>
+    <div class="one">
+      <article class="kart">
+        <div class="no">I.</div>
+        <h3>Sağlık Hukuku</h3>
+        <p>Sağlık hizmetlerinden doğan uyuşmazlıklar, hasta ve sağlık kuruluşu ilişkileri ile sağlık mevzuatına ilişkin danışmanlık ve dava süreçleri.</p>
+        <ul><li>Tıbbi uygulama uyuşmazlıkları</li><li>Sağlık kuruluşları mevzuatı</li><li>Hasta hakları</li></ul>
+      </article>
+      <article class="kart">
+        <div class="no">II.</div>
+        <h3>Sigorta Hukuku</h3>
+        <p>Sigorta sözleşmelerinden kaynaklanan tazminat talepleri, poliçe değerlendirmesi ve sigorta şirketleriyle yürütülen süreçler.</p>
+        <ul><li>Tazminat talepleri</li><li>Poliçe incelemesi</li><li>Sigorta tahkimi</li></ul>
+      </article>
+    </div>
+    <div class="diger">
+      <span>Borçlar ve Sözleşmeler</span><span>Ticaret ve Şirketler</span><span>İcra ve İflas</span><span>Tüketici</span><span>Miras</span><span>Gayrimenkul</span><span>Vergi</span><span>Ceza</span>
+    </div>
+    <p class="diger-not">Liste taslaktır; sitede yer alacak alanlar Yücel Bey'in onayıyla kesinleşecek.</p>
+  </div>
+</section>
+
+<section class="arabulucu">
+  <div class="gorsel" role="img" aria-label="Karşılıklı iki koltuk ve yuvarlak masa bulunan sakin bir görüşme odası"></div>
+  <div class="ic">
+    <div class="ust-etiket">Yücel Ayten Arabuluculuk Bürosu</div>
+    <h2>Arabuluculuk: uyuşmazlıkta konuşarak çözüm</h2>
+    <p>Arabuluculuk, tarafların tarafsız bir arabulucu eşliğinde bir araya gelerek uyuşmazlıklarına kendi iradeleriyle çözüm aradıkları gönüllü veya zorunlu bir süreçtir.</p>
+    <ol class="adimlar">
+      <li>Başvuru ve tarafların bilgilendirilmesi</li>
+      <li>Ortak ve ayrı görüşmeler</li>
+      <li>Anlaşma veya son tutanak</li>
+    </ol>
+    <p style="margin-top:26px;font-size:15px">Arabulucu sicil no: <span class="yer-tutucu">[sicil numarası bekleniyor]</span></p>
+    <a class="metin-bag" href="#">Arabuluculuk süreci hakkında →</a>
+  </div>
+</section>
+
+<section class="iletisim" id="iletisim">
+  <div class="kap">
+    <div class="ayrac"><span class="ust-etiket">İletişim</span></div>
+    <h2>Görüşme için büroya ulaşabilirsiniz</h2>
+    <p>Bilgi almak veya randevu oluşturmak için telefonla ya da iletişim formu aracılığıyla ulaşabilirsiniz.</p>
+    <div class="bilgi">
+      <div><small>Adres</small><b>Abide-i Hürriyet Cad. No: 177</b><span>Abide Palas Apt., Kat 2, D. 8 · 34381 Şişli / İstanbul</span></div>
+      <div><small>Telefon</small><b><a href="tel:+902122965939" style="text-decoration:none">0212 296 59 39</a></b><span>Çalışma saatleri <span class="yer-tutucu">[teyit bekleniyor]</span></span></div>
+      <div><small>Ulaşım</small><b>M2 ve M7 metro hatları</b><span>Şişli durağına yaklaşık 60 m</span></div>
+    </div>
+    <div class="dugmeler" style="justify-content:center">
+      <a class="dugme dolu" href="#">İletişim formu</a>
+      <a class="dugme bos" href="#">Haritada göster</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="kap">
+    <div>
+      <a class="logo" href="#"><b>Yücel Ayten</b><span>Hukuk Bürosu</span></a>
+      <p class="feragat">Bu sitedeki bilgiler genel bilgilendirme amaçlıdır; hukuki görüş veya tavsiye niteliği taşımaz.</p>
+    </div>
+    <div>
+      <h4>Büro</h4>
+      <ul>
+        <li>Av. Yücel Ayten</li>
+        <li>Baro <span class="yer-tutucu">[—]</span> · Sicil No <span class="yer-tutucu">[—]</span></li>
+        <li>Arabulucu Sicil No <span class="yer-tutucu">[—]</span></li>
+        <li><a href="tel:+902122965939">0212 296 59 39</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Yasal</h4>
+      <ul>
+        <li><a href="#">KVKK Aydınlatma Metni</a></li>
+        <li><a href="#">Çerez Politikası</a></li>
+        <li><a href="#">İletişim</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="alt-satir"><div class="kap"><span>© 2026 Yücel Ayten Hukuk Bürosu</span><span>yucelayten.av.tr</span></div></div>
+</footer>
+
+<div class="taslak"><b>Taslak</b> · Fontlar sistem yedekleriyle gösteriliyor; temada Cormorant Garamond + Source Serif 4 yerel olarak gömülecek. Sarı vurgulu alanlar yer tutucudur.</div>
+</body>
+</html>

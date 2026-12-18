@@ -1,0 +1,1189 @@
+<!DOCTYPE html>
+<html lang="tr" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Hareket demosu — Yücel Ayten Hukuk Bürosu</title>
+<script>
+  /* Aşamalı geliştirme: JS varsa .js sınıfı; "Hareketi azalt" tercihi */
+  (function(d){var h=d.documentElement;h.classList.remove('no-js');h.classList.add('js');
+    try{if(localStorage.getItem('ya-hareket')==='azalt')h.setAttribute('data-motion','reduced');}catch(e){}
+    if(window.matchMedia('(prefers-reduced-motion: reduce)').matches)h.setAttribute('data-motion','reduced');
+  })(document);
+</script>
+<style>
+/* ============================================================
+   TOKEN'LAR — Revizyon 2, bölüm 3
+   ============================================================ */
+:root{
+  --paper:#f4ede1; --paper-deep:#eae0cf; --paper-edge:#d9cbb3;
+  --ink:#1d2433; --ink-muted:#645d50;
+  --cognac:#8a4b2a; --cognac-deep:#6e3a1f;
+  --walnut:#3b2a20; --brass:#b08d57; --brass-light:#c9a76e;
+  --stamp:#43407a; --error:#8e2b22;
+  --spine-1:#5a3825; --spine-2:#7a4a2e; --spine-3:#2e3a4f; --spine-4:#4b4a3a; --spine-5:#6b2e2a;
+
+  /* Fontlar temada woff2 olarak gömülecek; demoda sistem yedekleri */
+  --font-display:"Cormorant Garamond","EB Garamond","Hoefler Text",Baskerville,Georgia,serif;
+  --font-text:"Source Serif 4","Iowan Old Style",Charter,Georgia,serif;
+  --font-mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;
+
+  --fs-display-xl:clamp(56px,8vw,112px); --fs-display:clamp(44px,6vw,72px);
+  --fs-h2:clamp(32px,4vw,48px); --fs-h3:28px; --fs-quote:32px; --fs-lead:22px;
+  --fs-body:18px; --fs-small:15px; --fs-label:13px; --fs-folio:12px;
+
+  --space-1:4px; --space-2:8px; --space-3:12px; --space-4:16px; --space-6:24px;
+  --space-8:32px; --space-12:48px; --space-16:64px; --space-24:96px; --space-32:128px;
+
+  --shadow-print:4px 4px 0 #1d2433;
+  --shadow-paper:0 1px 0 rgba(29,36,51,.06),0 12px 24px -12px rgba(59,42,32,.35);
+  --shadow-spine:inset -8px 0 12px -8px rgba(0,0,0,.45),inset 6px 0 8px -6px rgba(255,255,255,.12);
+
+  --dur-micro:180ms; --dur-short:320ms; --dur-reveal:800ms; --dur-page:520ms;
+  --dur-signature:1400ms; --dur-stagger:80ms;
+  --ease-paper:cubic-bezier(.22,1,.36,1);
+  --ease-fold:cubic-bezier(.65,0,.35,1);
+  --ease-ink:cubic-bezier(.5,0,.1,1);
+
+  --kap:min(1320px,100% - 48px);
+  /* Kâğıt greni: çok düşük kontrastlı gürültü */
+  --gren:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .23 0 0 0 0 .16 0 0 0 0 .1 0 0 0 .07 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+@view-transition{navigation:auto}
+
+*{box-sizing:border-box;margin:0;padding:0}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+html[data-motion="reduced"]{scroll-behavior:auto}
+body{background:var(--paper) var(--gren);color:var(--ink);font:400 var(--fs-body)/1.65 var(--font-text);overflow-x:hidden}
+img{display:block;max-width:100%}
+a{color:inherit}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+.kap{width:var(--kap);margin-inline:auto}
+.gorunmez{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+:focus-visible{outline:2px solid var(--cognac);outline-offset:3px}
+.atla{position:fixed;left:16px;top:-60px;z-index:100;background:var(--ink);color:var(--paper);padding:10px 16px;text-decoration:none}
+.atla:focus{top:16px}
+
+/* Tipografi yardımcıları */
+.folio{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;font:500 var(--fs-label)/1 var(--font-mono);letter-spacing:.12em;text-transform:uppercase;color:var(--ink-muted)}
+.folio b{color:var(--cognac);font-weight:500}
+.folio::after{content:"";flex:1;height:1px;background:var(--paper-edge);max-width:220px}
+h1,h2,h3{font-family:var(--font-display);font-weight:500;color:var(--ink)}
+.h2{font-size:var(--fs-h2);line-height:1.08;margin:18px 0 18px;max-width:20ch}
+.lead{font-size:var(--fs-lead);line-height:1.55;max-width:44ch;color:var(--ink-muted)}
+.not{font:400 var(--fs-folio)/1.5 var(--font-mono);letter-spacing:.06em;color:var(--ink-muted)}
+.kod{display:inline-block;font:500 11px/1 var(--font-mono);letter-spacing:.08em;color:var(--cognac);border:1px solid currentColor;padding:4px 6px;vertical-align:middle;margin-left:8px}
+.bolum{padding:var(--space-32) 0}
+.yer-tutucu{background:rgba(176,141,87,.22);padding:0 4px;font-style:normal}
+
+/* El çizimi çizgiler: pathLength=1 ile 1→0 */
+.el path,.el circle{fill:none;stroke-linecap:round;stroke-linejoin:round}
+.js .el.ciz path{stroke-dasharray:1;stroke-dashoffset:1}
+.js .el.ciz.cizildi path{stroke-dashoffset:0;transition:stroke-dashoffset var(--d,900ms) var(--ease-ink) var(--g,0ms)}
+.murekkep{filter:url(#murekkep)}
+
+/* ============================================================
+   A4 — Mürekkep bağlantı
+   ============================================================ */
+.bag{position:relative;text-decoration:none;color:var(--ink);background:linear-gradient(var(--ink-muted),var(--ink-muted)) 0 100%/100% 1px no-repeat;padding-bottom:2px;transition:color var(--dur-short) var(--ease-ink)}
+.bag::after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;background:var(--cognac);transform:scaleX(0);transform-origin:left;transition:transform var(--dur-short) var(--ease-ink)}
+.bag:hover,.bag:focus-visible{color:var(--cognac)}
+.bag:hover::after,.bag:focus-visible::after{transform:scaleX(1)}
+.bag.yalin{background:none}
+
+/* ============================================================
+   A5 — Mühür buton
+   ============================================================ */
+.muhur{position:relative;display:inline-flex;align-items:center;gap:12px;min-height:48px;padding:12px 24px;font:500 16px/1 var(--font-text);color:var(--ink);text-decoration:none;
+  background:var(--paper);border:1.5px solid var(--ink);box-shadow:var(--shadow-print);overflow:hidden;isolation:isolate;
+  transition:transform var(--dur-micro) var(--ease-paper),box-shadow var(--dur-micro) var(--ease-paper),color var(--dur-short) var(--ease-paper)}
+.muhur::before{content:"";position:absolute;inset:0;background:var(--cognac);transform:translateY(101%);transition:transform var(--dur-short) var(--ease-paper);z-index:-1}
+.muhur .ok{transition:transform var(--dur-short) var(--ease-paper)}
+.muhur:hover,.muhur:focus-visible{color:var(--paper)}
+.muhur:hover::before,.muhur:focus-visible::before{transform:none}
+.muhur:hover .ok,.muhur:focus-visible .ok{transform:translateX(4px)}
+.muhur:active{transform:translate(2px,2px);box-shadow:2px 2px 0 var(--ink)}
+.muhur.koyu{background:transparent;color:var(--paper);border-color:var(--paper);box-shadow:4px 4px 0 var(--brass)}
+.muhur.koyu:active{box-shadow:2px 2px 0 var(--brass)}
+
+/* ============================================================
+   A6 — Kaydırınca belirme  (yalnız .js altında gizli)
+   ============================================================ */
+.js [data-anim="reveal"]{opacity:0;transform:translateY(24px);transition:opacity var(--dur-reveal) var(--ease-paper),transform var(--dur-reveal) var(--ease-paper);transition-delay:calc(var(--i,0) * var(--dur-stagger))}
+.js [data-anim="reveal"].gorundu{opacity:1;transform:none}
+
+/* ============================================================
+   Okuma ilerleme çubuğu (Makaleler > yazı sayfası)
+   ============================================================ */
+.ilerleme{position:fixed;left:0;top:0;height:3px;width:100%;background:var(--cognac);transform-origin:0 50%;transform:scaleX(0);z-index:60;pointer-events:none}
+@supports (animation-timeline: scroll()){
+  .ilerleme{animation:ilerle linear both;animation-timeline:scroll(root)}
+  @keyframes ilerle{to{transform:scaleX(1)}}
+}
+
+/* ============================================================
+   A2 — Başlık
+   ============================================================ */
+.ust{position:fixed;inset:0 0 auto;z-index:50;color:var(--paper);transition:transform var(--dur-short) var(--ease-paper),background-color var(--dur-short) var(--ease-paper),color var(--dur-short) var(--ease-paper),box-shadow var(--dur-short)}
+.ust .kap{display:flex;align-items:center;justify-content:space-between;gap:24px;height:84px}
+.ust .logo{display:block;width:132px}
+.ust .logo img{width:100%;height:auto;filter:invert(1);mix-blend-mode:screen;transition:filter var(--dur-short)}
+.ust.kagit{background:var(--paper);color:var(--ink);box-shadow:0 1px 0 var(--paper-edge)}
+.ust.kagit .logo img{filter:none;mix-blend-mode:multiply}
+.ust.sakli{transform:translateY(-100%)}
+.ust-sag{display:flex;align-items:center;gap:28px}
+.ust-tel{font:500 var(--fs-label)/1 var(--font-mono);letter-spacing:.1em;text-decoration:none}
+.menu-dugme{display:inline-flex;align-items:center;gap:12px;min-height:44px;padding:0 4px;font:500 var(--fs-label)/1 var(--font-mono);letter-spacing:.12em;text-transform:uppercase}
+.hamburger{position:relative;width:26px;height:12px}
+.hamburger i{position:absolute;left:0;right:0;height:1.5px;background:currentColor;transition:transform var(--dur-page) var(--ease-fold),top var(--dur-page) var(--ease-fold)}
+.hamburger i:first-child{top:0}.hamburger i:last-child{top:10px}
+.menu-acik .hamburger i:first-child{top:5px;transform:rotate(45deg)}
+.menu-acik .hamburger i:last-child{top:5px;transform:rotate(-45deg)}
+
+/* ============================================================
+   A3 — Menü "kitap kapağı"
+   ============================================================ */
+.kapak{position:fixed;inset:0 auto 0 0;width:min(560px,100%);z-index:45;background:var(--walnut) var(--gren);color:var(--paper);
+  clip-path:inset(0 100% 0 0);visibility:hidden;transition:clip-path var(--dur-page) var(--ease-fold),visibility 0s linear var(--dur-page);
+  display:flex;flex-direction:column;justify-content:center;padding:120px 56px 56px}
+.kapak::after{content:"";position:absolute;top:0;bottom:0;right:0;width:14px;background:linear-gradient(90deg,rgba(0,0,0,.35),transparent),var(--spine-1);box-shadow:var(--shadow-spine)}
+.menu-acik .kapak{clip-path:inset(0);visibility:visible;transition:clip-path var(--dur-page) var(--ease-fold)}
+.kapak ol{list-style:none}
+.kapak li{opacity:0;transform:translateY(16px);transition:opacity 400ms var(--ease-paper),transform 400ms var(--ease-paper)}
+.menu-acik .kapak li{opacity:1;transform:none;transition-delay:calc(200ms + var(--i) * 60ms)}
+.kapak a{display:flex;align-items:baseline;gap:18px;padding:8px 0;font:500 clamp(30px,4vw,44px)/1.1 var(--font-display);text-decoration:none;color:var(--paper)}
+.kapak a span{font:500 var(--fs-folio)/1 var(--font-mono);letter-spacing:.08em;color:var(--brass-light);min-width:42px}
+.kapak a:hover em,.kapak a:focus-visible em{color:var(--brass-light)}
+.kapak a em{font-style:normal;transition:color var(--dur-micro)}
+.kapak .kapak-alt{margin-top:48px;font:400 var(--fs-small)/1.6 var(--font-text);color:#d8ccb6}
+.perde{position:fixed;inset:0;z-index:44;background:rgba(29,36,51,.35);opacity:0;visibility:hidden;transition:opacity var(--dur-page) var(--ease-fold),visibility 0s linear var(--dur-page)}
+.menu-acik .perde{opacity:1;visibility:visible;transition:opacity var(--dur-page) var(--ease-fold)}
+
+/* ============================================================
+   B — Ana sayfa açılışı
+   ============================================================ */
+.acilis{position:relative;min-height:100svh;display:flex;align-items:flex-end;color:var(--paper);overflow:hidden;background:var(--walnut)}
+.acilis-gorsel{position:absolute;inset:-12% 0 0;will-change:auto}
+.acilis-gorsel img{width:100%;height:100%;object-fit:cover;filter:sepia(.25) saturate(.85) brightness(.9)}
+.js .acilis-gorsel img{animation:yerles 2400ms var(--ease-paper) both}
+@keyframes yerles{from{transform:scale(1.08)}to{transform:scale(1)}}
+.acilis::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(43,30,22,.9) 0%,rgba(43,30,22,.7) 45%,rgba(43,30,22,.2) 80%),linear-gradient(0deg,rgba(43,30,22,.6),transparent 45%)}
+.acilis .kap{position:relative;z-index:2;padding:160px 0 96px}
+.acilis .folio{color:#d8ccb6}.acilis .folio b{color:var(--brass-light)}.acilis .folio::after{background:rgba(216,204,182,.35)}
+.acilis h1{font-size:var(--fs-display-xl);line-height:.95;color:var(--paper);margin:28px 0 32px;letter-spacing:-.01em}
+.satir{display:block;overflow:hidden;padding-bottom:.08em;margin-bottom:-.08em}
+.satir>span{display:inline-block}
+.js .satir>span{transform:translateY(105%);transition:transform 900ms var(--ease-paper);transition-delay:calc(var(--i) * 120ms)}
+.js .yuklendi .satir>span{transform:none}
+.acilis h1 em{position:relative;font-style:italic;color:#ecd9b4}
+.alt-cizgi{position:absolute;left:-2%;right:-4%;bottom:-.12em;width:106%;height:.32em;overflow:visible}
+.alt-cizgi path{stroke:var(--brass-light);stroke-width:3.2}
+.acilis-metin{max-width:46ch;font-size:var(--fs-lead);line-height:1.55;color:#e8dcc6}
+.js .acilis-metin,.js .acilis .dugmeler{opacity:0;transition:opacity 700ms var(--ease-paper) 900ms}
+.js .yuklendi .acilis-metin,.js .yuklendi .dugmeler{opacity:1}
+.dugmeler{display:flex;flex-wrap:wrap;gap:24px;align-items:center;margin-top:40px}
+.acilis .bag{color:var(--paper);background-image:linear-gradient(rgba(244,237,225,.5),rgba(244,237,225,.5))}
+.acilis .bag::after{background:var(--brass-light)}
+.acilis .bag:hover{color:#ecd9b4}
+
+/* 1990 mührü */
+.muhur-1990{position:absolute;right:max(24px,calc((100% - 1320px)/2));bottom:88px;z-index:3;width:178px;height:178px;color:var(--brass-light)}
+.muhur-1990 .don{transform-origin:50% 50%;will-change:transform}
+.muhur-1990 text{font:500 10.6px/1 var(--font-mono);letter-spacing:.21em;fill:currentColor}
+.muhur-1990 .yil{position:absolute;inset:0;display:grid;place-items:center;font:500 44px/1 var(--font-display);color:var(--paper)}
+.muhur-1990 .el path{stroke:currentColor;stroke-width:1.4}
+
+.video-dugme{position:absolute;left:max(24px,calc((100% - 1320px)/2));bottom:28px;z-index:3;display:inline-flex;gap:10px;align-items:center;min-height:44px;font:500 var(--fs-folio)/1 var(--font-mono);letter-spacing:.1em;text-transform:uppercase;color:#d8ccb6}
+.video-dugme svg{width:14px;height:14px}
+
+/* ============================================================
+   Demo kılavuzu
+   ============================================================ */
+.kilavuz{padding:var(--space-24) 0 var(--space-16);border-bottom:1px solid var(--paper-edge)}
+.kilavuz-ust{display:grid;grid-template-columns:1.2fr 1fr;gap:64px;align-items:end}
+.katalog{margin-top:48px;display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--ink)}
+.katalog a{position:relative;display:block;padding:18px 16px 18px 0;border-bottom:1px solid var(--paper-edge);text-decoration:none;font-size:var(--fs-small);line-height:1.4}
+.katalog a:hover b{color:var(--cognac)}
+.katalog b{display:block;font:500 var(--fs-folio)/1 var(--font-mono);letter-spacing:.08em;color:var(--ink-muted);margin-bottom:8px;transition:color var(--dur-micro)}
+
+/* ============================================================
+   B — Raf (çalışma alanları)
+   ============================================================ */
+.raf-kutu{position:relative}
+.raf-alani{display:grid;grid-template-columns:1fr 340px;gap:56px;align-items:end;margin-top:56px}
+.raf{position:relative;display:flex;align-items:flex-end;gap:6px;padding:0 28px;min-height:360px}
+.raf::after{content:"";position:absolute;left:0;right:0;bottom:-22px;height:22px;background:var(--walnut) var(--gren);box-shadow:0 14px 22px -14px rgba(59,42,32,.6)}
+.raf-cizgi{position:absolute;left:0;right:0;bottom:-24px;width:100%;height:10px;overflow:visible;z-index:2}
+.raf-cizgi path{stroke:var(--brass);stroke-width:1.2;opacity:.8}
+.sirt{position:relative;flex:0 0 auto;width:var(--w);height:var(--h);background:var(--c) var(--gren);color:var(--paper);box-shadow:var(--shadow-spine);
+  display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:22px 0 16px;text-decoration:none;border-radius:2px 2px 0 0;
+  transform-origin:50% 100%;transition:transform var(--dur-short) var(--ease-paper),box-shadow var(--dur-short) var(--ease-paper)}
+.sirt::before,.sirt::after{content:"";position:absolute;left:0;right:0;height:3px;border-block:1px solid var(--brass);opacity:.85}
+.sirt::before{top:12px}.sirt::after{bottom:42px}
+.sirt .baslik{writing-mode:vertical-rl;transform:rotate(180deg);font:500 21px/1 var(--font-display);letter-spacing:.02em;white-space:nowrap}
+.sirt .no{font:500 10px/1 var(--font-mono);letter-spacing:.06em;color:var(--brass-light)}
+.sirt:hover,.sirt:focus-visible,.sirt.secili{transform:translateY(-18px) rotate(-1.5deg);box-shadow:var(--shadow-spine),0 18px 24px -10px rgba(29,36,51,.45);z-index:2}
+.sirt:focus-visible{outline-color:var(--brass);outline-offset:4px}
+.fis{position:relative;background:var(--paper-deep) var(--gren);border-top:2px solid var(--cognac);padding:28px 28px 26px;box-shadow:var(--shadow-paper);min-height:250px}
+.fis::before{content:"";position:absolute;left:28px;right:28px;top:62px;height:1px;background:var(--paper-edge)}
+.fis .folio::after{display:none}
+.fis h3{font-size:var(--fs-h3);line-height:1.2;margin:30px 0 10px}
+.fis p{font-size:var(--fs-small);color:var(--ink-muted)}
+.fis .bag{margin-top:16px;display:inline-block;font-size:var(--fs-small)}
+.js .fis-ic{transition:opacity 220ms var(--ease-paper),transform 220ms var(--ease-paper)}
+.js .fis-ic.degisiyor{opacity:0;transform:translateY(6px)}
+.raf-ipucu{display:flex;align-items:center;gap:10px;margin-top:44px;font:italic 400 20px/1.2 var(--font-display);color:var(--ink-muted)}
+.raf-ipucu svg{width:64px;height:34px}
+.raf-ipucu path{stroke:var(--ink-muted);stroke-width:1.3}
+
+/* ============================================================
+   Mikro etkileşimler + editör stilleri
+   ============================================================ */
+.mikro-izgara{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:48px}
+.ornek{border:1px solid var(--paper-edge);padding:28px;min-height:210px;display:flex;flex-direction:column;gap:18px;background:rgba(234,224,207,.35)}
+.ornek p{font-size:var(--fs-small);color:var(--ink-muted)}
+.stiller{display:flex;flex-wrap:wrap;gap:8px}
+.stiller span{font:500 11px/1 var(--font-mono);letter-spacing:.06em;padding:7px 9px;border:1px dashed var(--ink-muted);color:var(--ink-muted)}
+
+/* ============================================================
+   Hakkımızda — zaman çizelgesi + galeri
+   ============================================================ */
+.zaman{position:relative;margin-top:64px;padding-left:120px;max-width:900px}
+.zaman-cizgi{position:absolute;left:44px;top:0;width:24px;height:100%;overflow:visible}
+.zaman-cizgi path{stroke:var(--ink);stroke-width:1.6}
+.durak{position:relative;display:grid;grid-template-columns:120px 1fr;gap:32px;align-items:start;padding:0 0 88px}
+.nokta{position:absolute;left:-84px;top:12px;width:16px;height:16px;border-radius:50%;background:var(--paper);border:2px solid var(--cognac)}
+.js .nokta{transform:scale(0);transition:transform 520ms var(--ease-paper)}
+.js .durak.gorundu .nokta{transform:scale(1)}
+.yil-yaz{font:500 30px/1.2 var(--font-mono);color:var(--cognac);min-height:1.2em;white-space:nowrap}
+.yil-yaz.yaziyor::after{content:"";display:inline-block;width:2px;height:.9em;background:var(--cognac);margin-left:3px;vertical-align:-.08em}
+.kart-fis{background:var(--paper-deep) var(--gren);border-top:1px solid var(--cognac);padding:24px 28px;box-shadow:var(--shadow-paper)}
+.js .kart-fis{opacity:0;transform:translateX(24px);transition:opacity 700ms var(--ease-paper) 250ms,transform 700ms var(--ease-paper) 250ms}
+.js .durak.gorundu .kart-fis{opacity:1;transform:none}
+.kart-fis h3{font-size:24px;line-height:1.2;margin-bottom:6px}
+.kart-fis p{font-size:var(--fs-small);color:var(--ink-muted)}
+.galeri{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:24px;margin-top:32px}
+.galeri figure{overflow:hidden;aspect-ratio:4/5;background:var(--paper-deep)}
+.galeri figure:first-child{aspect-ratio:auto}
+.galeri img{width:100%;height:112%;object-fit:cover;transform:translateY(calc(var(--p,0) * 1%));filter:sepia(.18)}
+.galeri figcaption{margin-top:10px}
+
+/* ============================================================
+   Ekip
+   ============================================================ */
+.portre-sahne{position:relative;height:230vh}
+.portre-yapis{position:sticky;top:0;height:100vh;overflow:hidden}
+.portre-buyuyen{position:absolute;inset:0;clip-path:inset(var(--it,30%) var(--iy,38%) var(--it,30%) var(--iy,38%));will-change:clip-path}
+.portre-buyuyen img{width:100%;height:100%;object-fit:cover;object-position:50% 22%;filter:sepia(calc(.6 - var(--pp,0) * .6))}
+.portre-yazi{position:absolute;left:0;right:0;bottom:6vh;z-index:2;color:var(--paper);opacity:var(--pp,0)}
+.portre-yazi .kap{display:flex;justify-content:space-between;align-items:end;gap:24px}
+.portre-yazi h3{font-size:var(--fs-display);line-height:1;color:var(--paper)}
+.portre-yazi p{font:500 var(--fs-label)/1.6 var(--font-mono);letter-spacing:.1em;text-transform:uppercase;color:#e8dcc6}
+.portre-buyuyen::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(29,36,51,.7),transparent 45%);opacity:var(--pp,0)}
+.portre-etiket{position:absolute;top:110px;left:0;right:0}
+
+.kartlar{display:grid;grid-template-columns:repeat(3,1fr);gap:32px;margin-top:56px}
+.uye{position:relative;display:block;text-decoration:none;color:var(--ink);transition:transform var(--dur-short) var(--ease-paper)}
+.uye figure{aspect-ratio:4/5;overflow:hidden;background:var(--paper-deep)}
+.uye img{width:100%;height:100%;object-fit:cover;object-position:50% 20%;filter:sepia(.75) saturate(.8);transition:filter 600ms var(--ease-paper),transform 600ms var(--ease-paper)}
+.uye:hover,.uye:focus-visible{transform:translateY(-4px)}
+.uye:hover img,.uye:focus-visible img,.uye.renkli img{filter:none}
+.uye h3{font-size:var(--fs-h3);margin-top:18px;line-height:1.2}
+.uye .unvan{font:500 var(--fs-folio)/1.5 var(--font-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--ink-muted)}
+.uye .profil{display:inline-flex;gap:8px;margin-top:12px;font-size:var(--fs-small);color:var(--cognac)}
+.uye .profil i{font-style:normal;transition:transform var(--dur-short) var(--ease-paper)}
+.uye:hover .profil i,.uye:focus-visible .profil i{transform:translateX(5px)}
+.uye.bos figure{border:1.5px dashed var(--ink-muted);background:transparent;padding:10px}
+.uye.bos img{filter:grayscale(1);opacity:.75}
+
+/* ============================================================
+   Çalışma alanları — fihrist
+   ============================================================ */
+.fihrist{list-style:none;margin-top:48px;border-top:1px solid var(--ink)}
+.fihrist a{position:relative;display:grid;grid-template-columns:90px 1fr auto;align-items:baseline;gap:24px;padding:26px 0;text-decoration:none;border-bottom:1px solid var(--paper-edge)}
+.fihrist .no{font:500 var(--fs-folio)/1 var(--font-mono);letter-spacing:.08em;color:var(--ink-muted);transition:color var(--dur-short)}
+.fihrist .ad{font:500 clamp(30px,3.6vw,46px)/1.1 var(--font-display);transition:transform var(--dur-short) var(--ease-paper)}
+.fihrist .ok{font-size:24px;color:var(--ink-muted);transition:color var(--dur-short),transform var(--dur-short) var(--ease-paper)}
+.fihrist .el{position:absolute;left:0;bottom:-3px;width:100%;height:8px;overflow:visible}
+.fihrist .el path{stroke:var(--cognac);stroke-width:1.8;stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 600ms var(--ease-ink)}
+.fihrist a:hover .ad,.fihrist a:focus-visible .ad{transform:translateX(10px)}
+.fihrist a:hover .no,.fihrist a:hover .ok,.fihrist a:focus-visible .no,.fihrist a:focus-visible .ok{color:var(--cognac)}
+.fihrist a:hover .ok,.fihrist a:focus-visible .ok{transform:translateX(4px)}
+.fihrist a:hover .el path,.fihrist a:focus-visible .el path{stroke-dashoffset:0}
+.goz-fisi{position:fixed;left:0;top:0;z-index:30;width:260px;pointer-events:none;background:var(--paper-deep) var(--gren);border-top:2px solid var(--cognac);box-shadow:var(--shadow-paper);padding:10px 10px 14px;opacity:0;transition:opacity 220ms var(--ease-paper)}
+.goz-fisi.acik{opacity:1}
+.goz-fisi img{width:100%;aspect-ratio:4/3;object-fit:cover;filter:sepia(.2)}
+.goz-fisi p{font-size:14px;line-height:1.45;color:var(--ink-muted);margin-top:10px}
+
+/* ============================================================
+   Arabuluculuk — süreç sahnesi + SSS
+   ============================================================ */
+.surec{position:relative;height:340vh;background:var(--paper-deep) var(--gren);border-block:1px solid var(--paper-edge)}
+.surec-yapis{position:sticky;top:0;height:100vh;display:flex;align-items:center}
+.surec-ic{display:grid;grid-template-columns:1fr 1.25fr;gap:64px;align-items:center}
+.adimlar{list-style:none;margin-top:36px;border-top:1px solid var(--paper-edge)}
+.adimlar li{display:grid;grid-template-columns:56px 1fr;gap:12px;padding:16px 0;border-bottom:1px solid var(--paper-edge);color:var(--ink-muted);transition:color 400ms var(--ease-paper)}
+.adimlar li b{font:500 var(--fs-folio)/1.9 var(--font-mono);letter-spacing:.08em}
+.adimlar li span{font:500 24px/1.25 var(--font-display)}
+.adimlar li small{display:block;font:400 var(--fs-small)/1.5 var(--font-text);margin-top:4px;max-height:0;overflow:hidden;opacity:0;transition:max-height 520ms var(--ease-fold),opacity 400ms}
+.adimlar li.aktif,.adimlar li.gecti{color:var(--ink)}
+.adimlar li.aktif b{color:var(--cognac)}
+.adimlar li.aktif small{max-height:80px;opacity:1}
+.sahne-svg{width:100%;height:auto;overflow:visible}
+.sahne-svg .taraf path{stroke:var(--ink);stroke-width:1.6;fill:var(--paper)}
+.sahne-svg .taraf text{font:500 40px/1 var(--font-display);fill:var(--ink);text-anchor:middle;dominant-baseline:central}
+.sahne-svg .kesik{stroke:var(--ink-muted);stroke-width:1.4;stroke-dasharray:6 9;stroke-linecap:round}
+.sahne-svg .halka path{stroke:var(--brass);stroke-width:2.4;fill:none;stroke-dasharray:1;stroke-dashoffset:var(--h,1)}
+.sahne-svg .tutanak{font:500 13px/1 var(--font-mono);letter-spacing:.14em;fill:var(--cognac);text-anchor:middle;opacity:var(--t,0)}
+.sahne-svg .etiket{font:500 11px/1 var(--font-mono);letter-spacing:.12em;fill:var(--ink-muted);text-anchor:middle}
+
+.sss{max-width:860px;margin-top:56px;border-top:1px solid var(--ink)}
+.sss-oge{border-bottom:1px solid var(--paper-edge)}
+.sss-oge button{width:100%;display:flex;justify-content:space-between;align-items:center;gap:24px;min-height:44px;padding:22px 0;text-align:left;font:500 24px/1.3 var(--font-display)}
+.arti{position:relative;flex:0 0 16px;height:16px}
+.arti::before,.arti::after{content:"";position:absolute;left:0;right:0;top:7px;height:1.5px;background:var(--cognac);transition:transform var(--dur-page) var(--ease-fold)}
+.arti::after{transform:rotate(90deg)}
+.sss-oge button[aria-expanded="true"] .arti::after{transform:rotate(0)}
+.sss-cevap{display:grid;grid-template-rows:0fr;transition:grid-template-rows var(--dur-page) var(--ease-fold)}
+.sss-cevap>div{overflow:hidden}
+.sss-cevap p{padding:0 0 24px;max-width:64ch;color:var(--ink-muted)}
+.sss-oge.acik .sss-cevap{grid-template-rows:1fr}
+.no-js .sss-cevap{grid-template-rows:1fr}
+
+/* ============================================================
+   Makaleler — fiş kartları + filtre
+   ============================================================ */
+.filtre{display:flex;flex-wrap:wrap;gap:10px;margin-top:40px}
+.filtre button{min-height:44px;padding:0 18px;border:1px solid var(--ink-muted);font:500 var(--fs-label)/1 var(--font-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--ink-muted);transition:background-color var(--dur-micro),color var(--dur-micro),border-color var(--dur-micro)}
+.filtre button:hover{border-color:var(--ink);color:var(--ink)}
+.filtre button[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:var(--paper)}
+.yazilar{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;margin-top:36px}
+.yazi{position:relative;display:flex;flex-direction:column;gap:12px;min-height:260px;padding:30px 28px;background:var(--paper-deep) var(--gren);border-top:1px solid var(--cognac);text-decoration:none;color:var(--ink);
+  transition:transform var(--dur-short) var(--ease-paper),box-shadow var(--dur-short) var(--ease-paper)}
+.yazi::after{content:"";position:absolute;right:22px;top:-1px;width:16px;height:0;background:var(--cognac);clip-path:polygon(0 0,100% 0,100% 100%,50% calc(100% - 7px),0 100%);transition:height var(--dur-short) var(--ease-paper)}
+.yazi:hover,.yazi:focus-visible{transform:translateY(-4px) rotate(-.4deg);box-shadow:var(--shadow-paper)}
+.yazi:hover::after,.yazi:focus-visible::after{height:40px}
+.yazi .kat{font:500 var(--fs-folio)/1 var(--font-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--cognac)}
+.yazi h3{font-size:26px;line-height:1.2}
+.yazi .tarih{margin-top:auto;font:400 var(--fs-folio)/1 var(--font-mono);color:var(--ink-muted)}
+.yazi[hidden]{display:none}
+
+/* ============================================================
+   İletişim — dilekçe formu + harita
+   ============================================================ */
+.iletisim-izgara{display:grid;grid-template-columns:1.15fr 1fr;gap:72px;margin-top:56px;align-items:start}
+.dilekce{position:relative;background:var(--paper) var(--gren);border:1px solid var(--paper-edge);padding:44px 44px 40px;box-shadow:var(--shadow-paper)}
+.alan{position:relative;margin-bottom:30px}
+.alan input,.alan textarea{width:100%;border:0;border-bottom:1px solid var(--ink-muted);background:transparent;padding:26px 0 8px;font:400 var(--fs-body)/1.4 var(--font-text);color:var(--ink);border-radius:0}
+.alan textarea{min-height:120px;resize:vertical}
+.alan input:focus,.alan textarea:focus{outline:none}
+.alan label{position:absolute;left:0;top:26px;font-size:var(--fs-body);color:var(--ink-muted);transform-origin:0 0;transition:transform var(--dur-short) var(--ease-paper),color var(--dur-short);pointer-events:none}
+.alan:focus-within label,.alan input:not(:placeholder-shown)+label,.alan textarea:not(:placeholder-shown)+label{transform:translateY(-24px) scale(.72);color:var(--cognac)}
+.alan::after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;background:var(--cognac);transform:scaleX(0);transform-origin:left;transition:transform var(--dur-short) var(--ease-ink)}
+.alan:focus-within::after{transform:scaleX(1)}
+.alan .hata-mesaj{display:none;align-items:center;gap:8px;margin-top:8px;font-size:var(--fs-small);color:var(--error)}
+.alan.hata input,.alan.hata textarea{border-bottom-color:var(--error)}
+.alan.hata label{color:var(--error)}
+.alan.hata .hata-mesaj,.kvkk.hata .hata-mesaj{display:flex}
+.simge-hata{flex:0 0 16px;width:16px;height:16px;border:1.5px solid currentColor;border-radius:50%;display:grid;place-items:center;font:700 11px/1 var(--font-text)}
+.salla{animation:salla 320ms var(--ease-paper)}
+@keyframes salla{25%{transform:translateX(-2px)}50%{transform:translateX(2px)}75%{transform:translateX(-1px)}}
+.kvkk{margin:8px 0 32px}
+.kvkk label{display:flex;gap:14px;align-items:flex-start;font-size:var(--fs-small);line-height:1.55;cursor:pointer}
+.kvkk input{position:absolute;opacity:0;width:24px;height:24px}
+.kutu{flex:0 0 24px;width:24px;height:24px;border:1.5px solid var(--ink);display:grid;place-items:center;background:var(--paper)}
+.kutu svg{width:20px;height:20px;overflow:visible}
+.kutu path{stroke:var(--cognac);stroke-width:2.4;fill:none;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 360ms var(--ease-ink)}
+.kvkk input:checked+.kutu path{stroke-dashoffset:0}
+.kvkk input:focus-visible+.kutu{outline:2px solid var(--cognac);outline-offset:3px}
+.kvkk.hata .kutu{border-color:var(--error)}
+.kvkk .hata-mesaj{display:none;align-items:center;gap:8px;margin:8px 0 0 38px;font-size:var(--fs-small);color:var(--error)}
+.kase{position:absolute;right:36px;top:36px;z-index:3;padding:14px 18px;border:3px double var(--stamp);color:var(--stamp);font:600 18px/1.1 var(--font-mono);letter-spacing:.14em;text-align:center;transform:rotate(-8deg);opacity:0;pointer-events:none;mix-blend-mode:multiply}
+.kase small{display:block;font:500 11px/1 var(--font-mono);letter-spacing:.1em;margin-top:6px}
+.kase.basildi{opacity:.92;animation:bas 420ms var(--ease-fold) both}
+@keyframes bas{from{opacity:0;transform:scale(1.7) rotate(-16deg)}to{opacity:.92;transform:scale(1) rotate(-8deg)}}
+.durum{margin-top:18px;font-size:var(--fs-small);color:var(--ink-muted);min-height:1.5em}
+
+.harita{position:relative;background:var(--paper-deep) var(--gren);border:1px solid var(--paper-edge);aspect-ratio:1/1}
+.harita svg{width:100%;height:100%}
+.harita .sokak path{stroke:var(--ink-muted);stroke-width:1.2}
+.harita .ana path{stroke:var(--ink);stroke-width:2.2}
+.harita text{font:500 10.5px/1 var(--font-mono);letter-spacing:.1em;fill:var(--ink-muted);text-transform:uppercase}
+.harita .ad-cadde{fill:var(--ink)}
+.pin{transform-box:fill-box;transform-origin:50% 100%}
+.js .pin{opacity:0;transform:translateY(-14px) scale(.6);transition:opacity 600ms var(--ease-paper),transform 600ms var(--ease-paper)}
+.js .harita.gorundu .pin{opacity:1;transform:none}
+.leke{transform-box:fill-box;transform-origin:50% 50%}
+.js .leke{transform:scale(0);opacity:0;transition:transform 900ms var(--ease-paper) 450ms,opacity 900ms var(--ease-paper) 450ms}
+.js .harita.gorundu .leke{transform:scale(1);opacity:.22}
+.harita-alt{display:flex;justify-content:space-between;gap:16px;margin-top:14px;align-items:baseline}
+.bilgi-satir{margin-top:28px;display:grid;gap:14px}
+.bilgi-satir div{display:grid;grid-template-columns:110px 1fr;gap:16px;padding-bottom:14px;border-bottom:1px solid var(--paper-edge)}
+.bilgi-satir dt{font:500 var(--fs-label)/1.6 var(--font-mono);letter-spacing:.1em;text-transform:uppercase;color:var(--ink-muted)}
+
+/* ============================================================
+   A7 — Footer
+   ============================================================ */
+.alt{background:var(--walnut) var(--gren);color:#d8ccb6;padding:var(--space-24) 0 var(--space-8);overflow:hidden}
+.dev-logo{font:500 clamp(72px,15vw,232px)/.86 var(--font-display);color:var(--paper);letter-spacing:-.02em;margin-bottom:64px}
+.dev-logo .satir>span{transition-duration:900ms}
+.js .dev-logo .satir>span{transform:translateY(105%)}
+.js .dev-logo.gorundu .satir>span{transform:none}
+.dev-logo em{font-style:italic;color:var(--brass-light)}
+.alt-izgara{display:grid;grid-template-columns:1.3fr 1fr 1fr 1fr;gap:40px;border-top:1px solid rgba(216,204,182,.22);padding-top:36px;font-size:var(--fs-small)}
+.alt h4{font:500 var(--fs-folio)/1 var(--font-mono);letter-spacing:.1em;text-transform:uppercase;color:var(--brass-light);margin-bottom:16px}
+.alt ul{list-style:none;display:grid;gap:8px}
+.alt .bag{color:#e8dcc6;background-image:linear-gradient(rgba(216,204,182,.35),rgba(216,204,182,.35))}
+.alt .bag::after{background:var(--brass-light)}
+.alt .yer-tutucu{background:rgba(201,167,110,.25);color:var(--paper)}
+.anahtar{display:inline-flex;align-items:center;gap:14px;min-height:44px;font-size:var(--fs-small);color:#e8dcc6}
+.anahtar .yuva{position:relative;width:44px;height:24px;border:1.5px solid var(--brass-light);border-radius:12px;transition:background-color var(--dur-short)}
+.anahtar .yuva::after{content:"";position:absolute;top:3px;left:3px;width:15px;height:15px;border-radius:50%;background:var(--brass-light);transition:transform var(--dur-short) var(--ease-paper)}
+.anahtar[aria-checked="true"] .yuva{background:rgba(201,167,110,.25)}
+.anahtar[aria-checked="true"] .yuva::after{transform:translateX(20px)}
+.alt-satir{display:flex;justify-content:space-between;gap:24px;margin-top:56px;font:400 var(--fs-folio)/1.5 var(--font-mono);letter-spacing:.06em;color:#bfb29b}
+
+/* A8 — Yukarı dön ayracı */
+.ayrac{position:fixed;right:28px;bottom:0;z-index:40;width:44px;height:84px;background:var(--cognac);color:var(--paper);display:flex;align-items:flex-end;justify-content:center;padding-bottom:22px;
+  clip-path:polygon(0 0,100% 0,100% 100%,50% calc(100% - 12px),0 100%);transform:translateY(100%);transition:transform var(--dur-short) var(--ease-paper),background-color var(--dur-micro);text-decoration:none}
+.ayrac.goster{transform:translateY(0)}
+.ayrac:hover{background:var(--cognac-deep)}
+.ayrac svg{width:14px;height:14px}
+
+/* ============================================================
+   A1 — Sayfa geçişi (demoda aynı belge içinde)
+   ============================================================ */
+::view-transition-old(root){animation:eski-sayfa var(--dur-page) var(--ease-fold) both}
+::view-transition-new(root){animation:yeni-sayfa var(--dur-page) var(--ease-fold) both}
+@keyframes eski-sayfa{to{opacity:0;transform:translateY(-12px)}}
+@keyframes yeni-sayfa{from{opacity:0}}
+::view-transition-group(*){animation-duration:var(--dur-page);animation-timing-function:var(--ease-fold)}
+.sayfa{position:fixed;inset:0;z-index:70;background:var(--paper) var(--gren);overflow:auto;display:none}
+.sayfa.acik{display:block}
+.sayfa-bant{min-height:46vh;display:flex;align-items:flex-end;color:var(--paper);background:var(--c,var(--spine-3)) var(--gren);box-shadow:var(--shadow-spine)}
+.sayfa-bant .kap{padding:120px 0 48px}
+.sayfa-bant .folio{color:#e8dcc6}.sayfa-bant .folio b{color:var(--brass-light)}
+.sayfa-bant h2{font-size:var(--fs-display);line-height:1;color:var(--paper);margin-top:18px}
+.sayfa-govde{padding:56px 0 96px}
+.sayfa-govde p{max-width:62ch;margin-bottom:18px}
+.kisi-ust{display:grid;grid-template-columns:340px 1fr;gap:56px;align-items:end;padding:120px 0 48px}
+.kisi-ust img{width:100%;aspect-ratio:4/5;object-fit:cover;object-position:50% 20%}
+.kisi-ust h2{font-size:var(--fs-display);line-height:1}
+.geri{position:fixed;left:24px;top:22px;z-index:72;background:var(--paper);border:1.5px solid var(--ink);padding:10px 16px;min-height:44px;font:500 var(--fs-label)/1 var(--font-mono);letter-spacing:.1em;text-transform:uppercase;box-shadow:var(--shadow-print)}
+
+/* ============================================================
+   Azaltılmış hareket — sitedeki anahtar veya sistem tercihi
+   ============================================================ */
+html[data-motion="reduced"] *,html[data-motion="reduced"] *::before,html[data-motion="reduced"] *::after{
+  animation-duration:1ms!important;animation-delay:0ms!important;transition-duration:180ms!important;transition-delay:0ms!important}
+html[data-motion="reduced"] [data-anim="reveal"],
+html[data-motion="reduced"] .satir>span,
+html[data-motion="reduced"] .kart-fis,
+html[data-motion="reduced"] .pin,
+html[data-motion="reduced"] .nokta{transform:none!important}
+html[data-motion="reduced"] .sirt:hover,html[data-motion="reduced"] .sirt:focus-visible,html[data-motion="reduced"] .sirt.secili{transform:none;outline:2px solid var(--brass);outline-offset:4px}
+html[data-motion="reduced"] .uye:hover,html[data-motion="reduced"] .yazi:hover,html[data-motion="reduced"] .fihrist a:hover .ad{transform:none}
+html[data-motion="reduced"] .acilis-gorsel img{animation:none}
+html[data-motion="reduced"] .portre-sahne,html[data-motion="reduced"] .surec{height:auto}
+html[data-motion="reduced"] .portre-yapis,html[data-motion="reduced"] .surec-yapis{position:relative;height:auto}
+html[data-motion="reduced"] .portre-yapis{height:80vh}
+html[data-motion="reduced"] .surec-yapis{padding:96px 0}
+html[data-motion="reduced"] .adimlar li{color:var(--ink)}
+html[data-motion="reduced"] .adimlar li small{max-height:80px;opacity:1}
+html[data-motion="reduced"] .salla{animation:none}
+html[data-motion="reduced"] .kase.basildi{animation:none;opacity:.92}
+
+/* ============================================================
+   Mobil (375px dahil)
+   ============================================================ */
+@media (max-width:900px){
+  .ust-tel{display:none}
+  .muhur-1990{width:124px;height:124px;bottom:auto;top:96px;right:16px}
+  .muhur-1990 .yil{font-size:30px}
+  .kilavuz-ust,.raf-alani,.surec-ic,.iletisim-izgara,.kisi-ust{grid-template-columns:1fr}
+  .katalog{grid-template-columns:1fr 1fr}
+  .raf{overflow-x:auto;scroll-snap-type:x mandatory;padding:30px 16px 0;min-height:340px;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+  .raf::-webkit-scrollbar{display:none}
+  .raf::after,.raf-cizgi{display:none}
+  .raf-alani{gap:24px}
+  .raf-kutu{border-bottom:22px solid var(--walnut)}
+  .sirt{scroll-snap-align:center}
+  .mikro-izgara,.kartlar,.yazilar,.alt-izgara,.galeri{grid-template-columns:1fr}
+  .zaman{padding-left:56px}.zaman-cizgi{left:8px}.nokta{left:-56px}
+  .durak{grid-template-columns:1fr;gap:12px;padding-bottom:56px}
+  .fihrist a{grid-template-columns:48px 1fr auto;gap:12px}
+  .surec{height:auto}.surec-yapis{position:relative;height:auto;padding:80px 0}
+  .adimlar li{color:var(--ink)}.adimlar li small{max-height:80px;opacity:1}
+  .dilekce{padding:32px 22px}
+  .kase{right:16px;top:16px}
+  .ayrac{right:16px}
+}
+@media (hover:none){.goz-fisi{display:none}}
+</style>
+</head>
+<body>
+<!-- Mürekkep kenarı: çizgilere hafif düzensizlik verir -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <filter id="murekkep" x="-5%" y="-5%" width="110%" height="110%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="7" result="g"/>
+    <feDisplacementMap in="SourceGraphic" in2="g" scale="2.2"/>
+  </filter>
+</svg>
+
+<a class="atla" href="#icerik">İçeriğe geç</a>
+<div class="ilerleme" aria-hidden="true"></div>
+
+<!-- A2 başlık -->
+<header class="ust" id="ust">
+  <div class="kap">
+    <a class="logo" href="#ana" aria-label="Yücel Ayten Hukuk Bürosu — ana sayfa">
+      <img src="../../tema/yucel-ayten/assets/images/logo-yucel-ayten.png" alt="Yücel Ayten Hukuk Bürosu" width="512" height="330">
+    </a>
+    <div class="ust-sag">
+      <a class="ust-tel bag yalin" href="tel:+902122965939">0212 296 59 39</a>
+      <button class="menu-dugme" id="menu-dugme" aria-expanded="false" aria-controls="menu">
+        <span class="menu-yazi">Menü</span><span class="hamburger" aria-hidden="true"><i></i><i></i></span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<!-- A3 menü -->
+<div class="perde" id="perde"></div>
+<nav class="kapak" id="menu" aria-label="Ana menü">
+  <ol>
+    <li style="--i:0"><a href="#ana"><span>§ 01</span><em>Ana Sayfa</em></a></li>
+    <li style="--i:1"><a href="#hakkimizda"><span>§ 02</span><em>Hakkımızda</em></a></li>
+    <li style="--i:2"><a href="#ekip"><span>§ 03</span><em>Ekip</em></a></li>
+    <li style="--i:3"><a href="#alanlar"><span>§ 04</span><em>Çalışma Alanları</em></a></li>
+    <li style="--i:4"><a href="#arabuluculuk"><span>§ 05</span><em>Arabuluculuk</em></a></li>
+    <li style="--i:5"><a href="#makaleler"><span>§ 06</span><em>Makaleler</em></a></li>
+    <li style="--i:6"><a href="#iletisim"><span>§ 07</span><em>İletişim</em></a></li>
+  </ol>
+  <p class="kapak-alt">Abide-i Hürriyet Cad. No: 177, Şişli / İstanbul<br>0212 296 59 39</p>
+</nav>
+
+<main id="icerik">
+
+<!-- ======================= B · Ana sayfa açılışı ======================= -->
+<section class="acilis" id="ana" aria-labelledby="acilis-baslik">
+  <div class="acilis-gorsel" id="acilis-gorsel">
+    <img src="../../tema/yucel-ayten/assets/images/hero-kutuphane.jpg" alt="" width="1376" height="768" fetchpriority="high">
+  </div>
+  <div class="kap">
+    <p class="folio"><b>§ 00</b> Yücel Ayten Hukuk Bürosu · Şişli</p>
+    <h1 id="acilis-baslik">
+      <span class="satir"><span style="--i:0">İstanbul'da</span></span>
+      <span class="satir"><span style="--i:1">avukatlık,</span></span>
+      <span class="satir"><span style="--i:2"><em>1990'dan bu yana.<svg class="el ciz alt-cizgi murekkep" data-ciz="dalga" data-tohum="11" style="--d:900ms;--g:700ms" aria-hidden="true" preserveAspectRatio="none"></svg></em></span></span>
+    </h1>
+    <p class="acilis-metin">Bireylere ve kurumlara avukatlık ve hukuki danışmanlık; 2025'ten bu yana arabuluculuk.</p>
+    <div class="dugmeler">
+      <a class="muhur koyu" href="#iletisim">Görüşme için iletişim <span class="ok" aria-hidden="true">→</span></a>
+      <a class="bag" href="#alanlar">Çalışma alanları</a>
+    </div>
+  </div>
+
+  <!-- 1990 mührü: dönüş yalnız kaydırmaya bağlı -->
+  <div class="muhur-1990" aria-hidden="true">
+    <svg viewBox="0 0 200 200" width="100%" height="100%">
+      <g class="don" id="muhur-don">
+        <defs><path id="muhur-yol" d="M100,100 m-74,0 a74,74 0 1,1 148,0 a74,74 0 1,1 -148,0"/></defs>
+        <text><textPath href="#muhur-yol">YÜCEL AYTEN HUKUK BÜROSU · İSTANBUL · 1990'DAN BU YANA ·</textPath></text>
+      </g>
+    </svg>
+    <svg class="el ciz murekkep" data-ciz="daire" data-tohum="4" style="--d:1400ms;--g:500ms;position:absolute;inset:0" width="100%" height="100%"></svg>
+    <span class="yil">1990</span>
+  </div>
+
+  <!-- Video duraklat düğmesi: hero-loop.mp4 eklenince görünür -->
+  <button class="video-dugme" id="video-dugme" aria-pressed="false" hidden>
+    <svg viewBox="0 0 14 14" aria-hidden="true"><rect x="2" y="1" width="3" height="12" fill="currentColor"/><rect x="9" y="1" width="3" height="12" fill="currentColor"/></svg>
+    <span>Videoyu duraklat</span>
+  </button>
+</section>
+
+<!-- ======================= Demo kılavuzu ======================= -->
+<section class="kilavuz" aria-labelledby="kilavuz-baslik">
+  <div class="kap">
+    <div class="kilavuz-ust">
+      <div>
+        <p class="folio"><b>Demo</b> Revizyon 2 · Onay sayfası · noindex</p>
+        <h2 class="h2" id="kilavuz-baslik">Sitedeki bütün hareketler, tek sayfada</h2>
+      </div>
+      <p class="lead" style="font-size:19px">Her bölümün yanında katalog kodu yazıyor. Aşağı kaydırarak, üzerine gelerek, sekme tuşuyla gezinerek deneyin. En altta <a class="bag" href="#hareket-anahtar">"Hareketi azalt"</a> anahtarı var.</p>
+    </div>
+    <nav class="katalog" aria-label="Katalog">
+      <a href="#ana" data-anim="reveal" style="--i:0"><b>A1 · A2 · A3</b>Sayfa geçişi, başlık, kitap kapağı menü</a>
+      <a href="#mikro" data-anim="reveal" style="--i:1"><b>A4 · A5 · A6</b>Mürekkep bağlantı, mühür buton, belirme</a>
+      <a href="#alanlar" data-anim="reveal" style="--i:2"><b>B · Ana sayfa</b>Açılış başlığı, 1990 mührü, raf</a>
+      <a href="#hakkimizda" data-anim="reveal" style="--i:3"><b>B · Hakkımızda</b>Zaman çizelgesi, galeri paralaksı</a>
+      <a href="#ekip" data-anim="reveal" style="--i:4"><b>B · Ekip</b>Büyüyen portre, sepia→renk kartlar</a>
+      <a href="#fihrist" data-anim="reveal" style="--i:5"><b>B · Alanlar</b>Fihrist ve izleyen fiş</a>
+      <a href="#arabuluculuk" data-anim="reveal" style="--i:6"><b>B · Arabuluculuk</b>Süreç sahnesi, SSS akordeonu</a>
+      <a href="#makaleler" data-anim="reveal" style="--i:7"><b>B · Makaleler · İletişim</b>Fiş kartları, filtre, dilekçe formu, kaşe</a>
+    </nav>
+  </div>
+</section>
+
+<!-- ======================= Raf ======================= -->
+<section class="bolum" id="alanlar" aria-labelledby="raf-baslik">
+  <div class="kap">
+    <p class="folio" data-anim="reveal"><b>§ 01</b> Çalışma Alanları <span class="kod">B · Raf</span></p>
+    <h2 class="h2" id="raf-baslik" data-anim="reveal" style="--i:1">Her alan, raftaki bir cilt</h2>
+    <div class="raf-alani">
+      <div class="raf-kutu">
+        <div class="raf" id="raf" aria-label="Çalışma alanları rafı"></div>
+        <svg class="el raf-cizgi" data-ciz="yatay" data-tohum="21" aria-hidden="true" preserveAspectRatio="none"></svg>
+      </div>
+      <aside class="fis" aria-live="polite">
+        <div class="fis-ic" id="fis-ic">
+          <p class="folio"><b>Fiş</b> Fihrist kartı</p>
+          <h3>Bir cilt seçin</h3>
+          <p>İmleçle bir cildin üzerine gelin ya da sekme tuşuyla raf üzerinde gezinin.</p>
+        </div>
+      </aside>
+    </div>
+    <p class="raf-ipucu" aria-hidden="true">
+      <svg class="el ciz murekkep" data-ciz="ok" data-tohum="3" viewBox="0 0 64 34"></svg>
+      cildi tıklayınca alan sayfası açılır (A1 geçişi)
+    </p>
+  </div>
+</section>
+
+<!-- ======================= Mikro etkileşimler ======================= -->
+<section class="bolum" id="mikro" style="padding-top:0" aria-labelledby="mikro-baslik">
+  <div class="kap">
+    <p class="folio" data-anim="reveal"><b>§ 02</b> Mikro etkileşimler <span class="kod">A4 · A5 · A6</span></p>
+    <h2 class="h2" id="mikro-baslik" data-anim="reveal" style="--i:1">Küçük hareketler, sakin tempo</h2>
+    <div class="mikro-izgara">
+      <div class="ornek" data-anim="reveal" style="--i:0">
+        <span class="kod" style="margin:0;align-self:flex-start">A4</span>
+        <p>Metin içindeki <a class="bag" href="#arabuluculuk">bağlantının</a> altında ince bir çizgi hep durur; üzerine gelince <a class="bag" href="#makaleler">mürekkep çizgisi</a> soldan sağa çekilir.</p>
+      </div>
+      <div class="ornek" data-anim="reveal" style="--i:1">
+        <span class="kod" style="margin:0;align-self:flex-start">A5</span>
+        <p>Ofset baskı gölgeli buton. Basınca 2px içeri iner.</p>
+        <div><a class="muhur" href="#iletisim">Randevu talebi <span class="ok" aria-hidden="true">→</span></a></div>
+      </div>
+      <div class="ornek" data-anim="reveal" style="--i:2">
+        <span class="kod" style="margin:0;align-self:flex-start">A6 · editör</span>
+        <p>Bu üç kutu sırayla belirdi. Aynı hareketler WordPress editöründe blok stili olarak seçilebilecek:</p>
+        <div class="stiller"><span>ya-reveal</span><span>ya-reveal-stagger</span><span>ya-lines</span><span>ya-ink</span><span>ya-parallax</span><span>ya-sepia</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ======================= Hakkımızda ======================= -->
+<section class="bolum" id="hakkimizda" style="border-top:1px solid var(--paper-edge)" aria-labelledby="zaman-baslik">
+  <div class="kap">
+    <p class="folio" data-anim="reveal"><b>§ 03</b> Hakkımızda <span class="kod">B · Zaman çizelgesi</span></p>
+    <h2 class="h2" id="zaman-baslik" data-anim="reveal" style="--i:1">Büronun kısa tarihi</h2>
+    <p class="not" data-anim="reveal" style="--i:2">Metinler Yücel Bey'in onayına tabidir.</p>
+    <div class="zaman" id="zaman">
+      <svg class="el zaman-cizgi murekkep" id="zaman-cizgi" data-ciz="dikey" data-tohum="8" aria-hidden="true" preserveAspectRatio="none"></svg>
+      <ol style="list-style:none">
+      <li class="durak"><span class="nokta" aria-hidden="true"></span><span class="yil-yaz" data-yil="1990">1990</span>
+        <div class="kart-fis"><h3>Büro</h3><p>Av. Yücel Ayten, Kasım 1990'da İstanbul'da serbest avukat olarak çalışmaya başladı.</p></div></li>
+      <li class="durak"><span class="nokta" aria-hidden="true"></span><span class="yil-yaz" data-yil="2018">2018</span>
+        <div class="kart-fis"><h3>Ekip</h3><p>Av. Tuğba Siner büroya katıldı.</p></div></li>
+      <li class="durak" style="padding-bottom:0"><span class="nokta" aria-hidden="true"></span><span class="yil-yaz" data-yil="2025">2025</span>
+        <div class="kart-fis"><h3>Arabuluculuk</h3><p>Yücel Ayten Arabuluculuk Bürosu çalışmaya başladı.</p></div></li>
+      </ol>
+    </div>
+
+    <p class="folio" style="margin-top:112px" data-anim="reveal"><b>§ 03.2</b> Ofis galerisi <span class="kod">Paralaks ±6%</span></p>
+    <div class="galeri">
+      <figure data-paralaks><img src="../../tema/yucel-ayten/assets/images/kitap-sirtlari.jpg" alt="Raftaki deri ciltli kitapların sırtları" loading="lazy" width="1264" height="848"></figure>
+      <figure data-paralaks><img src="../../tema/yucel-ayten/assets/images/masa-mektup.jpg" alt="Ahşap masada eski bir kitap, mühürlü mektup ve dolma kalem" loading="lazy" width="1024" height="1024"></figure>
+      <figure data-paralaks><img src="../../tema/yucel-ayten/assets/images/banner-arabuluculuk.jpg" alt="Karşılıklı iki deri koltuk ve yuvarlak masa bulunan görüşme odası" loading="lazy" width="1264" height="848"></figure>
+    </div>
+    <p class="not" style="margin-top:12px">Gerçek ofis çekimi gelene kadar atmosfer görselleri yer tutucu olarak kullanılıyor.</p>
+  </div>
+</section>
+
+<!-- ======================= Ekip ======================= -->
+<section id="ekip" aria-labelledby="ekip-baslik">
+  <div class="portre-sahne" id="portre-sahne">
+    <div class="portre-yapis">
+      <div class="portre-buyuyen" id="portre-buyuyen">
+        <img src="../../tema/yucel-ayten/assets/images/yucel-ayten-portre-kutuphane.jpg" alt="Av. Yücel Ayten, kütüphanesinin önünde" loading="lazy" width="896" height="1200">
+      </div>
+      <div class="portre-etiket"><div class="kap"><p class="folio"><b>§ 04</b> Ekip <span class="kod">B · Büyüyen portre</span></p></div></div>
+      <div class="portre-yazi"><div class="kap"><h3>Av. Yücel Ayten</h3><p>Kurucu avukat · Arabulucu<br>1990'dan bu yana</p></div></div>
+    </div>
+  </div>
+  <div class="kap bolum" style="padding-top:var(--space-24)">
+    <h2 class="h2" id="ekip-baslik" data-anim="reveal">Ekip <span class="kod">Sepia → renk</span></h2>
+    <div class="kartlar">
+      <a class="uye" href="#kisi" data-kisi="yucel" data-anim="reveal" style="--i:0">
+        <figure><img src="../../tema/yucel-ayten/assets/images/yucel-ayten-portre-ofis.jpg" alt="Av. Yücel Ayten" loading="lazy" width="896" height="1200"></figure>
+        <h3>Av. Yücel Ayten</h3><p class="unvan">Kurucu avukat · Arabulucu</p><span class="profil">Profili oku <i aria-hidden="true">→</i></span>
+      </a>
+      <a class="uye" href="#kisi" data-kisi="tugba" data-anim="reveal" style="--i:1">
+        <figure><img src="../../tema/yucel-ayten/assets/images/ekip-yer-tutucu.jpg" alt="Fotoğraf bekleniyor" loading="lazy" width="1200" height="1500"></figure>
+        <h3>Av. Tuğba Siner</h3><p class="unvan">Avukat · 2018'den bu yana</p><span class="profil">Profili oku <i aria-hidden="true">→</i></span>
+      </a>
+      <a class="uye bos" href="#kisi" data-kisi="yeni" data-anim="reveal" style="--i:2">
+        <figure><img src="../../tema/yucel-ayten/assets/images/ekip-yer-tutucu.jpg" alt="Yer tutucu siluet" loading="lazy" width="1200" height="1500"></figure>
+        <h3><span class="yer-tutucu">[Ad Soyad]</span></h3><p class="unvan"><span class="yer-tutucu">[Unvan]</span></p><span class="profil">Profili oku <i aria-hidden="true">→</i></span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ======================= Fihrist ======================= -->
+<section class="bolum" id="fihrist" style="background:var(--paper-deep) var(--gren);border-top:1px solid var(--paper-edge)" aria-labelledby="fihrist-baslik">
+  <div class="kap">
+    <p class="folio" data-anim="reveal"><b>§ 05</b> Çalışma Alanları · liste sayfası <span class="kod">B · Fihrist</span></p>
+    <h2 class="h2" id="fihrist-baslik" data-anim="reveal" style="--i:1">Fihrist</h2>
+    <ol class="fihrist" id="fihrist-liste"></ol>
+  </div>
+</section>
+<div class="goz-fisi" id="goz-fisi" aria-hidden="true"><img alt="" src="" width="260" height="195"><p></p></div>
+
+<!-- ======================= Arabuluculuk ======================= -->
+<section id="arabuluculuk" aria-labelledby="surec-baslik">
+  <div class="surec" id="surec">
+    <div class="surec-yapis">
+      <div class="kap surec-ic">
+        <div>
+          <p class="folio"><b>§ 06</b> Arabuluculuk <span class="kod">B · Süreç</span></p>
+          <h2 class="h2" id="surec-baslik">Süreç nasıl işler</h2>
+          <ol class="adimlar" id="adimlar">
+            <li><b>01</b><span>Başvuru<small>Taraflardan biri arabuluculuk bürosuna ya da doğrudan bir arabulucuya başvurur.</small></span></li>
+            <li><b>02</b><span>Davet ve ilk toplantı<small>Arabulucu tarafları davet eder; süreci ve gizlilik kurallarını anlatır.</small></span></li>
+            <li><b>03</b><span>Görüşmeler<small>Ortak ve ayrı oturumlarda taraflar kendi çözümlerini arar.</small></span></li>
+            <li><b>04</b><span>Son tutanak<small>Anlaşma ya da anlaşamama, son tutanakla kayda geçer.</small></span></li>
+          </ol>
+        </div>
+        <svg class="sahne-svg" id="sahne" viewBox="0 0 800 340" aria-hidden="true">
+          <line class="kesik" id="kesik" x1="150" y1="170" x2="650" y2="170"/>
+          <g class="halka murekkep" id="halka"><path pathLength="1"/></g>
+          <g class="taraf murekkep" id="taraf-a" transform="translate(110 170)"><path/><text>A</text></g>
+          <g class="taraf murekkep" id="taraf-b" transform="translate(690 170)"><path/><text>B</text></g>
+          <text class="etiket" id="etiket" x="400" y="300">TARAFLAR</text>
+          <text class="tutanak" id="tutanak" x="400" y="60">SON TUTANAK</text>
+        </svg>
+      </div>
+    </div>
+  </div>
+
+  <div class="kap bolum" style="padding-top:var(--space-24)">
+    <p class="folio" data-anim="reveal"><b>§ 06.2</b> Sık sorulan sorular <span class="kod">B · Akordeon</span></p>
+    <div class="sss" id="sss">
+      <div class="sss-oge"><h3><button aria-expanded="false" aria-controls="c1" id="s1">Arabulucu karar verir mi?<span class="arti" aria-hidden="true"></span></button></h3>
+        <div class="sss-cevap" id="c1" role="region" aria-labelledby="s1"><div><p>Hayır. Arabulucu tarafsızdır; tarafların iletişim kurmasına ve kendi çözümlerini bulmalarına yardımcı olur, karar vermez.</p></div></div></div>
+      <div class="sss-oge"><h3><button aria-expanded="false" aria-controls="c2" id="s2">Görüşmeler gizli midir?<span class="arti" aria-hidden="true"></span></button></h3>
+        <div class="sss-cevap" id="c2" role="region" aria-labelledby="s2"><div><p>Taraflar aksini kararlaştırmadıkça, süreç kapsamında sunulan bilgi ve belgeler gizli tutulur.</p></div></div></div>
+      <div class="sss-oge"><h3><button aria-expanded="false" aria-controls="c3" id="s3">Anlaşma sağlanamazsa ne olur?<span class="arti" aria-hidden="true"></span></button></h3>
+        <div class="sss-cevap" id="c3" role="region" aria-labelledby="s3"><div><p>Son tutanak düzenlenir ve taraflar dava yoluna başvurabilir. <span class="yer-tutucu">[Metin Yücel Bey'in onayına tabidir.]</span></p></div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ======================= Makaleler ======================= -->
+<section class="bolum" id="makaleler" style="border-top:1px solid var(--paper-edge)" aria-labelledby="makale-baslik">
+  <div class="kap">
+    <p class="folio" data-anim="reveal"><b>§ 07</b> Makaleler <span class="kod">B · Fiş kartları · Filtre</span></p>
+    <h2 class="h2" id="makale-baslik" data-anim="reveal" style="--i:1">Bilgilendirme yazıları</h2>
+    <div class="filtre" role="group" aria-label="Kategoriye göre süz">
+      <button aria-pressed="true" data-kat="hepsi">Tümü</button>
+      <button aria-pressed="false" data-kat="saglik">Sağlık</button>
+      <button aria-pressed="false" data-kat="sigorta">Sigorta</button>
+      <button aria-pressed="false" data-kat="gayrimenkul">Gayrimenkul</button>
+    </div>
+    <div class="yazilar" id="yazilar">
+      <a class="yazi" href="#makaleler" data-kat="saglik"><span class="kat">Sağlık Hukuku</span><h3>Yer tutucu yazı: Tıbbi müdahalede aydınlatılmış onam</h3><span class="tarih">[tarih]</span></a>
+      <a class="yazi" href="#makaleler" data-kat="sigorta"><span class="kat">Sigorta Hukuku</span><h3>Yer tutucu yazı: Tazminat başvurusunda temel adımlar</h3><span class="tarih">[tarih]</span></a>
+      <a class="yazi" href="#makaleler" data-kat="gayrimenkul"><span class="kat">Gayrimenkul ve İmar</span><h3>Yer tutucu yazı: Kira uyuşmazlıklarında arabuluculuk</h3><span class="tarih">[tarih]</span></a>
+      <a class="yazi" href="#makaleler" data-kat="saglik"><span class="kat">Sağlık Hukuku</span><h3>Yer tutucu yazı: Hasta hakları mevzuatına genel bakış</h3><span class="tarih">[tarih]</span></a>
+      <a class="yazi" href="#makaleler" data-kat="sigorta"><span class="kat">Sigorta Hukuku</span><h3>Yer tutucu yazı: Poliçe genel şartlarını okumak</h3><span class="tarih">[tarih]</span></a>
+      <a class="yazi" href="#makaleler" data-kat="gayrimenkul"><span class="kat">Gayrimenkul ve İmar</span><h3>Yer tutucu yazı: Kat mülkiyetinde ortak alanlar</h3><span class="tarih">[tarih]</span></a>
+    </div>
+    <p class="not" style="margin-top:18px">Sayfanın en üstündeki ince konyak çubuk, yazı sayfasındaki okuma ilerlemesini gösterir.</p>
+  </div>
+</section>
+
+<!-- ======================= İletişim ======================= -->
+<section class="bolum" id="iletisim" style="padding-top:var(--space-16)" aria-labelledby="iletisim-baslik">
+  <div class="kap">
+    <p class="folio" data-anim="reveal"><b>§ 08</b> İletişim <span class="kod">B · Dilekçe formu · Kaşe · Harita</span></p>
+    <h2 class="h2" id="iletisim-baslik" data-anim="reveal" style="--i:1">Bize yazın</h2>
+    <div class="iletisim-izgara">
+      <form class="dilekce" id="dilekce" novalidate>
+        <div class="kase" id="kase" aria-hidden="true">ALINDI<small id="kase-tarih"></small></div>
+        <div class="alan"><input id="f-ad" name="ad" type="text" placeholder=" " autocomplete="name" required aria-describedby="h-ad"><label for="f-ad">Ad Soyad</label>
+          <p class="hata-mesaj" id="h-ad"><span class="simge-hata" aria-hidden="true">!</span>Lütfen adınızı ve soyadınızı yazın.</p></div>
+        <div class="alan"><input id="f-eposta" name="eposta" type="email" placeholder=" " autocomplete="email" required aria-describedby="h-eposta"><label for="f-eposta">E-posta</label>
+          <p class="hata-mesaj" id="h-eposta"><span class="simge-hata" aria-hidden="true">!</span>Geçerli bir e-posta adresi yazın (ör. ad@ornek.com).</p></div>
+        <div class="alan"><input id="f-tel" name="telefon" type="tel" placeholder=" " autocomplete="tel"><label for="f-tel">Telefon (isteğe bağlı)</label></div>
+        <div class="alan"><textarea id="f-mesaj" name="mesaj" placeholder=" " required aria-describedby="h-mesaj"></textarea><label for="f-mesaj">Konu ve kısa açıklama</label>
+          <p class="hata-mesaj" id="h-mesaj"><span class="simge-hata" aria-hidden="true">!</span>Lütfen talebinizi kısaca yazın.</p></div>
+        <div class="kvkk" id="kvkk">
+          <label><input type="checkbox" id="f-kvkk" required aria-describedby="h-kvkk"><span class="kutu" aria-hidden="true"><svg viewBox="0 0 20 20"><path pathLength="1" d="M3.5 10.6 C5.2 12.1 6.8 13.9 8.1 15.6 C10.4 10.9 13.6 6.6 17.2 3.4"/></svg></span>
+            <span><a class="bag" href="#kvkk-metni">KVKK Aydınlatma Metni</a>'ni okudum; bilgilerimin bu talebe yanıt verilmesi amacıyla işlenmesini kabul ediyorum.</span></label>
+          <p class="hata-mesaj" id="h-kvkk"><span class="simge-hata" aria-hidden="true">!</span>Devam etmek için aydınlatma metnini onaylayın.</p>
+        </div>
+        <button class="muhur" type="submit">Gönder <span class="ok" aria-hidden="true">→</span></button>
+        <p class="durum" id="durum" role="status" aria-live="polite"></p>
+        <p class="not">Demo formu: hiçbir veri gönderilmez.</p>
+      </form>
+
+      <div>
+        <div class="harita" id="harita">
+          <svg viewBox="0 0 400 400" aria-labelledby="harita-baslik" role="img">
+            <title id="harita-baslik">Büronun Şişli'deki konumunu gösteren şematik çizim</title>
+            <g class="el ciz sokak murekkep" style="--d:1200ms" data-cizgiler>
+              <path pathLength="1" d="M20 300 C110 292 190 286 380 268"/>
+              <path pathLength="1" d="M60 40 C70 140 80 230 92 380"/>
+              <path pathLength="1" d="M250 30 C262 120 270 210 276 380" style="--g:150ms"/>
+              <path pathLength="1" d="M20 120 C120 128 260 132 380 140" style="--g:300ms"/>
+            </g>
+            <g class="el ciz ana murekkep" style="--d:1500ms">
+              <path pathLength="1" d="M168 392 C172 300 178 200 196 108 C204 70 214 40 226 12"/>
+            </g>
+            <text class="ad-cadde" transform="translate(150 258) rotate(-84)">Abide-i Hürriyet Cad.</text>
+            <g transform="translate(206 318)"><rect x="-9" y="-9" width="18" height="18" fill="var(--paper)" stroke="var(--ink)" stroke-width="1.4"/><text x="0" y="4" text-anchor="middle" style="font-size:10px;fill:var(--ink)">M</text></g>
+            <text x="222" y="340">Şişli–Mecidiyeköy</text><text x="222" y="354">M2 · M7</text>
+            <circle class="leke" cx="190" cy="196" r="34" fill="var(--cognac)"/>
+            <g class="pin"><path d="M190 202 C180 188 176 180 176 172 C176 163 182 157 190 157 C198 157 204 163 204 172 C204 180 200 188 190 202 Z" fill="var(--cognac)"/><circle cx="190" cy="171" r="4.5" fill="var(--paper)"/></g>
+            <text x="212" y="176" style="fill:var(--cognac)">Büro · No 177</text>
+          </svg>
+        </div>
+        <div class="harita-alt"><p class="not">Şematik çizim, ölçekli değildir.</p><a class="bag" href="https://yandex.com.tr/maps/org/yucel_ayten_hukuk_burosu/96076611568/" rel="noopener" target="_blank">Haritada aç ↗</a></div>
+        <dl class="bilgi-satir">
+          <div><dt>Adres</dt><dd>Abide-i Hürriyet Cad. No: 177, Abide Palas Apt., Kat 2, Daire 8, 34381 Şişli / İstanbul</dd></div>
+          <div><dt>Telefon</dt><dd><a class="bag" href="tel:+902122965939">0212 296 59 39</a></dd></div>
+          <div><dt>Saatler</dt><dd><span class="yer-tutucu">[Çalışma günleri ve saatleri]</span></dd></div>
+          <div><dt>Ulaşım</dt><dd>M2 ve M7 metro hatları · Şişli durağına yaklaşık 60 m</dd></div>
+        </dl>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<!-- ======================= A7 Footer ======================= -->
+<footer class="alt">
+  <div class="kap">
+    <p class="dev-logo" id="dev-logo"><span class="gorunmez">Yücel Ayten</span><span class="satir" aria-hidden="true"><span style="--i:0">Yücel</span></span><span class="satir" aria-hidden="true"><span style="--i:1"><em>Ayten</em></span></span></p>
+    <div class="alt-izgara">
+      <div>
+        <h4>Büro</h4>
+        <ul><li>Av. Yücel Ayten</li><li><span class="yer-tutucu">[Baro]</span> Barosu · Sicil No <span class="yer-tutucu">[—]</span></li><li>Arabulucu Sicil No <span class="yer-tutucu">[—]</span></li></ul>
+      </div>
+      <div>
+        <h4>İletişim</h4>
+        <ul><li><a class="bag" href="tel:+902122965939">0212 296 59 39</a></li><li>Şişli / İstanbul</li></ul>
+      </div>
+      <div>
+        <h4>Yasal</h4>
+        <ul><li><a class="bag" id="kvkk-metni" href="#">KVKK Aydınlatma Metni</a></li><li><a class="bag" href="#">Çerez Politikası</a></li><li><a class="bag" href="#">Yasal Uyarı</a></li></ul>
+      </div>
+      <div>
+        <h4>Erişilebilirlik</h4>
+        <button class="anahtar" id="hareket-anahtar" role="switch" aria-checked="false"><span class="yuva" aria-hidden="true"></span>Hareketi azalt</button>
+      </div>
+    </div>
+    <div class="alt-satir"><span>© 2026 Yücel Ayten Hukuk Bürosu</span><span>Bu sitedeki bilgiler genel bilgilendirme amaçlıdır.</span></div>
+  </div>
+</footer>
+
+<!-- A8 -->
+<a class="ayrac" id="ayrac" href="#ana" aria-label="Sayfa başına dön"><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M7 12V2M2.5 6.5 7 2l4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></a>
+
+<!-- A1 için demo "sayfa"ları -->
+<div class="sayfa" id="sayfa-alan" role="dialog" aria-modal="true" aria-labelledby="alan-sayfa-baslik">
+  <div class="sayfa-bant" id="alan-bant"><div class="kap"><p class="folio"><b id="alan-no">§</b> Çalışma Alanları</p><h2 id="alan-sayfa-baslik"></h2></div></div>
+  <div class="kap sayfa-govde"><p id="alan-metin"></p><p class="not">Alan sayfası taslağı. Başlık bandı, raftaki cildin renginden dönüşür.</p></div>
+</div>
+<div class="sayfa" id="sayfa-kisi" role="dialog" aria-modal="true" aria-labelledby="kisi-baslik">
+  <div class="kap kisi-ust"><img id="kisi-foto" src="" alt=""><div><p class="folio"><b>§ 04</b> Ekip</p><h2 id="kisi-baslik"></h2><p class="unvan not" id="kisi-unvan" style="margin-top:12px"></p></div></div>
+  <div class="kap sayfa-govde"><p id="kisi-metin"></p></div>
+</div>
+<button class="geri" id="geri" hidden>← Geri</button>
+
+<script>
+/* ==================================================================
+   Yardımcılar — temada assets/js/motion/ altındaki modüllere bölünecek
+   ================================================================== */
+(function(){
+'use strict';
+var html=document.documentElement;
+function azalt(){return html.getAttribute('data-motion')==='reduced';}
+function $(s,k){return (k||document).querySelector(s);}
+function $$(s,k){return Array.prototype.slice.call((k||document).querySelectorAll(s));}
+function kis(v,a,b){return Math.min(b,Math.max(a,v));}
+
+/* ---------- El çizimi yol üretici (tohumlu, her yüklemede aynı) ---------- */
+function rng(t){return function(){t|=0;t=t+0x6D2B79F5|0;var r=Math.imul(t^t>>>15,1|t);r=r+Math.imul(r^r>>>7,61|r)^r;return((r^r>>>14)>>>0)/4294967296;};}
+function egri(p){ /* Catmull-Rom → Bezier */
+  var d='M'+p[0][0].toFixed(1)+' '+p[0][1].toFixed(1);
+  for(var i=0;i<p.length-1;i++){var a=p[i-1]||p[i],b=p[i],c=p[i+1],e=p[i+2]||c;
+    d+=' C'+(b[0]+(c[0]-a[0])/6).toFixed(1)+' '+(b[1]+(c[1]-a[1])/6).toFixed(1)+','+(c[0]-(e[0]-b[0])/6).toFixed(1)+' '+(c[1]-(e[1]-b[1])/6).toFixed(1)+','+c[0].toFixed(1)+' '+c[1].toFixed(1);}
+  return d;}
+/* Elle çekilmiş düz çizgi: dik yönde titreme + hafif yay */
+function cizgi(x1,y1,x2,y2,tohum,sap,adim,yay){
+  var r=rng(tohum),L=Math.hypot(x2-x1,y2-y1)||1,nx=-(y2-y1)/L,ny=(x2-x1)/L,p=[];
+  yay=(yay==null?(r()-.5)*sap*2:yay);
+  for(var i=0;i<=adim;i++){var t=i/adim,u=(i===0||i===adim)?.25:1,o=(r()-.5)*2*sap*u+Math.sin(Math.PI*t)*yay;
+    p.push([x1+(x2-x1)*t+nx*o,y1+(y2-y1)*t+ny*o]);}
+  return egri(p);}
+/* Elle çizilmiş daire: tam turdan biraz fazla, uçlar birleşmez */
+function daire(cx,cy,rx,ry,tohum,tasma){
+  var r=rng(tohum),a0=r()*Math.PI*2,tur=Math.PI*2+(tasma||.42),n=18,p=[];
+  for(var i=0;i<=n;i++){var t=i/n,a=a0+tur*t,s=1+(r()-.5)*.05+t*.05;
+    p.push([cx+Math.cos(a)*rx*s,cy+Math.sin(a)*ry*s]);}
+  return egri(p);}
+/* Mürekkep altı çizgisi: hafif yükselen, sonda küçük dönüş */
+function dalga(w,h,tohum){
+  var r=rng(tohum),p=[],n=7;
+  for(var i=0;i<=n;i++){var t=i/n;p.push([w*t,h*.62-t*h*.22+(r()-.5)*h*.28]);}
+  p.push([w*.97,h*.2]);p.push([w*.82,h*.55]);
+  return egri(p);}
+function ok(tohum){
+  return cizgi(4,6,52,26,tohum,2.2,5,-7)+' '+cizgi(52,26,40,26,tohum+1,.6,2,0)+' '+cizgi(52,26,47,15,tohum+2,.6,2,0);}
+
+function yolEkle(svg,d,ek){var p=document.createElementNS('http://www.w3.org/2000/svg','path');p.setAttribute('d',d);p.setAttribute('pathLength','1');if(ek)p.setAttribute('style',ek);svg.appendChild(p);return p;}
+
+function cizimleriKur(){
+  $$('svg[data-ciz]').forEach(function(svg){
+    var tur=svg.getAttribute('data-ciz'),t=+svg.getAttribute('data-tohum')||1,b=svg.getBoundingClientRect(),w=Math.max(1,b.width),h=Math.max(1,b.height);
+    while(svg.firstChild)svg.removeChild(svg.firstChild);
+    if(tur==='dalga'){svg.setAttribute('viewBox','0 0 '+w+' '+h);yolEkle(svg,dalga(w,h,t));}
+    else if(tur==='daire'){svg.setAttribute('viewBox','0 0 200 200');yolEkle(svg,daire(100,100,92,90,t,.5));}
+    else if(tur==='yatay'){svg.setAttribute('viewBox','0 0 '+w+' 10');yolEkle(svg,cizgi(0,5,w,5,t,1.2,Math.round(w/70),.5));}
+    else if(tur==='dikey'){svg.setAttribute('viewBox','0 0 24 '+h);yolEkle(svg,cizgi(12,0,12,h,t,2.2,Math.max(4,Math.round(h/70)),0));}
+    else if(tur==='ok'){svg.setAttribute('viewBox','0 0 64 34');ok(t).split(' M').forEach(function(d,i){yolEkle(svg,(i?'M':'')+d,'--g:'+(i?600+i*120:0)+'ms');});}
+  });
+}
+
+/* ---------- A6 Kaydırınca belirme + çizimleri başlatma ---------- */
+var gozcu=('IntersectionObserver' in window)?new IntersectionObserver(function(k){
+  k.forEach(function(e){if(e.isIntersecting){e.target.classList.add('gorundu');if(e.target.classList.contains('el'))e.target.classList.add('cizildi');gozcu.unobserve(e.target);}});
+},{rootMargin:'0px 0px -15% 0px'}):null;
+function gozle(el){if(gozcu)gozcu.observe(el);else{el.classList.add('gorundu','cizildi');}}
+
+/* ---------- Veri: çalışma alanları ---------- */
+var G='../../tema/yucel-ayten/assets/images/';
+var alanlar=[
+  {ad:'Sağlık Hukuku',c:'--spine-3',h:318,w:66,m:'Sağlık hizmetlerinden doğan hukuki ilişkiler, hasta hakları ve sağlık kuruluşları mevzuatı.',g:'kitap-sirtlari.jpg'},
+  {ad:'Sigorta Hukuku',c:'--spine-1',h:296,w:60,m:'Sigorta sözleşmelerinden doğan hak ve yükümlülükler, tazminat talepleri.',g:'masa-mektup.jpg'},
+  {ad:'Borçlar ve Sözleşmeler',c:'--spine-2',h:270,w:56,m:'Sözleşmelerin hazırlanması, incelenmesi ve sözleşmeden doğan uyuşmazlıklar.',g:'hero-kutuphane.jpg'},
+  {ad:'Ticaret ve Şirketler',c:'--spine-5',h:304,w:62,m:'Şirket kuruluşu, ortaklık ilişkileri ve ticari uyuşmazlıklar.',g:'kitap-sirtlari.jpg'},
+  {ad:'İcra ve İflas',c:'--spine-4',h:252,w:52,m:'Alacakların icra yoluyla takibi ve icra hukukundan doğan uyuşmazlıklar.',g:'masa-mektup.jpg'},
+  {ad:'Gayrimenkul ve İmar',c:'--spine-3',h:284,w:64,m:'Taşınmaz mülkiyeti, kira ilişkileri ve imar mevzuatından doğan uyuşmazlıklar.',g:'banner-arabuluculuk.jpg'},
+  {ad:'Miras',c:'--spine-2',h:236,w:48,m:'Mirasçılık belgesi, vasiyetname ve mirasın paylaşımı.',g:'hero-kutuphane.jpg'},
+  {ad:'Tüketici',c:'--spine-5',h:262,w:54,m:'Tüketici işlemlerinden doğan uyuşmazlıklar ve hakem heyeti başvuruları.',g:'masa-mektup.jpg'}
+];
+function no(i){return '§ '+(i<9?'0':'')+(i+1);}
+
+/* ---------- Raf (shelf.js) ---------- */
+var raf=$('#raf'),fis=$('#fis-ic');
+alanlar.forEach(function(a,i){
+  var s=document.createElement('a');s.className='sirt';s.href='#alan';
+  s.style.cssText='--c:var('+a.c+');--h:'+a.h+'px;--w:'+a.w+'px';
+  s.setAttribute('aria-label',a.ad+' — '+a.m);
+  s.innerHTML='<span class="baslik" aria-hidden="true">'+a.ad+'</span><span class="no" aria-hidden="true">'+no(i).replace('§ ','')+'</span>';
+  function goster(){
+    $$('.sirt.secili').forEach(function(x){x.classList.remove('secili');});s.classList.add('secili');
+    fis.classList.add('degisiyor');
+    setTimeout(function(){fis.innerHTML='<p class="folio"><b>'+no(i)+'</b> Fihrist kartı</p><h3>'+a.ad+'</h3><p>'+a.m+'</p><a class="bag" href="#alan" tabindex="-1">Alan sayfasına git →</a>';fis.classList.remove('degisiyor');},azalt()?0:180);
+  }
+  s.addEventListener('mouseenter',goster);s.addEventListener('focus',goster);
+  s.addEventListener('click',function(e){e.preventDefault();alanSayfasi(i,s);});
+  raf.appendChild(s);
+});
+
+/* ---------- A1 Sayfa geçişi (aynı belge; temada cross-document) ---------- */
+var acikSayfa=null,donus=null,adlandirilmis=null;
+function gecis(fn){if(document.startViewTransition&&!azalt())document.startViewTransition(fn);else fn();}
+function alanSayfasi(i,kaynak){
+  var a=alanlar[i],sp=$('#sayfa-alan');
+  $('#alan-sayfa-baslik').textContent=a.ad;$('#alan-no').textContent=no(i);$('#alan-metin').textContent=a.m+' Bu alandaki yazılar sayfanın altında listelenir.';
+  $('#alan-bant').style.setProperty('--c','var('+a.c+')');
+  kaynak.style.viewTransitionName='alan-bant';
+  gecis(function(){kaynak.style.viewTransitionName='';$('#alan-bant').style.viewTransitionName='alan-bant';ac(sp,kaynak);});
+  adlandirilmis=[kaynak,$('#alan-bant'),'alan-bant'];
+}
+var kisiler={
+  yucel:{ad:'Av. Yücel Ayten',u:'Kurucu avukat · Arabulucu',m:'Marmara Üniversitesi Hukuk Fakültesi\'nden [yıl] yılında mezun oldu. 1990 yılından bu yana İstanbul\'da serbest avukat olarak çalışıyor. 2025 yılından bu yana arabulucu olarak da görev yapıyor.'},
+  tugba:{ad:'Av. Tuğba Siner',u:'Avukat',m:'2017 yılında İstanbul Üniversitesi Hukuk Fakültesi\'nden mezun oldu. 2018 yılından bu yana Yücel Ayten Hukuk Bürosu\'nda avukat olarak çalışıyor. [Çalıştığı alanlar.]'},
+  yeni:{ad:'[Ad Soyad]',u:'[Avukat / Stajyer Avukat]',m:'[Yıl] yılında [üniversite] Hukuk Fakültesi\'nden mezun oldu. [Yıl] yılından bu yana Yücel Ayten Hukuk Bürosu\'nda çalışıyor.'}
+};
+$$('.uye').forEach(function(k){k.addEventListener('click',function(e){
+  e.preventDefault();var v=kisiler[k.getAttribute('data-kisi')],img=$('img',k),hedef=$('#kisi-foto');
+  hedef.src=img.src;hedef.alt=img.alt;$('#kisi-baslik').textContent=v.ad;$('#kisi-unvan').textContent=v.u;$('#kisi-metin').textContent=v.m;
+  img.style.viewTransitionName='portre';
+  gecis(function(){img.style.viewTransitionName='';hedef.style.viewTransitionName='portre';ac($('#sayfa-kisi'),k);});
+  adlandirilmis=[img,hedef,'portre'];
+});});
+function ac(sp,kaynak){acikSayfa=sp;donus=kaynak;sp.classList.add('acik');sp.scrollTop=0;document.body.style.overflow='hidden';var g=$('#geri');g.hidden=false;g.focus();}
+function kapat(){if(!acikSayfa)return;var sp=acikSayfa,d=donus,n=adlandirilmis;
+  gecis(function(){if(n){n[1].style.viewTransitionName='';n[0].style.viewTransitionName=n[2];}sp.classList.remove('acik');$('#geri').hidden=true;document.body.style.overflow='';});
+  setTimeout(function(){if(n)n[0].style.viewTransitionName='';},700);
+  acikSayfa=null;if(d)d.focus({preventScroll:true});}
+$('#geri').addEventListener('click',kapat);
+
+/* ---------- A3 Menü (menu.js) ---------- */
+var mDug=$('#menu-dugme'),menu=$('#menu'),perde=$('#perde');
+function menuAc(ac){html.classList.toggle('menu-acik',ac);mDug.setAttribute('aria-expanded',ac);$('.menu-yazi',mDug).textContent=ac?'Kapat':'Menü';
+  if(ac){$('#ust').classList.remove('sakli');setTimeout(function(){$('a',menu).focus();},azalt()?0:260);}else mDug.focus();}
+mDug.addEventListener('click',function(){menuAc(mDug.getAttribute('aria-expanded')!=='true');});
+perde.addEventListener('click',function(){menuAc(false);});
+$$('a',menu).forEach(function(a){a.addEventListener('click',function(){menuAc(false);});});
+document.addEventListener('keydown',function(e){
+  if(e.key==='Escape'){if(acikSayfa)kapat();else if(html.classList.contains('menu-acik'))menuAc(false);}
+  if(e.key==='Tab'&&html.classList.contains('menu-acik')){ /* odak tuzağı: menü bağlantıları + menü düğmesi */
+    var o=$$('a',menu).concat([mDug]),i=o.indexOf(document.activeElement);
+    if(e.shiftKey&&(i<=0)){e.preventDefault();o[o.length-1].focus();}
+    else if(!e.shiftKey&&(i===o.length-1||i===-1)){e.preventDefault();o[0].focus();}
+  }
+});
+
+/* ---------- Fihrist + izleyen fiş (index-peek.js) ---------- */
+var fl=$('#fihrist-liste'),goz=$('#goz-fisi');
+alanlar.forEach(function(a,i){
+  var li=document.createElement('li');
+  li.innerHTML='<a href="#alan"><span class="no">'+no(i)+'</span><span class="ad">'+a.ad+'</span><span class="ok" aria-hidden="true">→</span><svg class="el" aria-hidden="true" preserveAspectRatio="none" viewBox="0 0 1000 8"><path pathLength="1" d="'+cizgi(0,4,1000,4,40+i,1.4,9,.6)+'"/></svg></a>';
+  var bag=$('a',li);
+  bag.addEventListener('mouseenter',function(){$('img',goz).src=G+a.g;$('p',goz).textContent=a.m;goz.classList.add('acik');});
+  bag.addEventListener('mouseleave',function(){goz.classList.remove('acik');});
+  bag.addEventListener('click',function(e){e.preventDefault();goz.classList.remove('acik');alanSayfasi(i,bag);});
+  fl.appendChild(li);
+});
+var ince=window.matchMedia('(hover:hover) and (pointer:fine)').matches,hx=0,hy=0,gx=0,gy=0;
+if(ince){
+  fl.addEventListener('mousemove',function(e){hx=e.clientX+24;hy=e.clientY-120;});
+  (function dongu(){var k=azalt()?1:.15;gx+=(hx-gx)*k;gy+=(hy-gy)*k;goz.style.transform='translate('+gx.toFixed(1)+'px,'+gy.toFixed(1)+'px)';requestAnimationFrame(dongu);})();
+}
+
+/* ---------- SSS akordeon (faq.js) ---------- */
+$$('#sss button').forEach(function(b){b.addEventListener('click',function(){
+  var a=b.getAttribute('aria-expanded')==='true';b.setAttribute('aria-expanded',!a);b.closest('.sss-oge').classList.toggle('acik',!a);});});
+
+/* ---------- Makale filtresi, FLIP (filter-flip.js) ---------- */
+$$('.filtre button').forEach(function(b){b.addEventListener('click',function(){
+  var kat=b.getAttribute('data-kat'),kartlar=$$('#yazilar .yazi'),once=new Map();
+  kartlar.forEach(function(k){if(!k.hidden)once.set(k,k.getBoundingClientRect());});
+  $$('.filtre button').forEach(function(x){x.setAttribute('aria-pressed',x===b);});
+  kartlar.forEach(function(k){k.hidden=!(kat==='hepsi'||k.getAttribute('data-kat')===kat);});
+  if(azalt()||!Element.prototype.animate)return;
+  kartlar.forEach(function(k,i){if(k.hidden)return;var s=k.getBoundingClientRect(),o=once.get(k);
+    if(o){var dx=o.left-s.left,dy=o.top-s.top;if(dx||dy)k.animate([{transform:'translate('+dx+'px,'+dy+'px)'},{transform:'none'}],{duration:520,easing:'cubic-bezier(.65,0,.35,1)'});}
+    else k.animate([{opacity:0,transform:'translateY(16px)'},{opacity:1,transform:'none'}],{duration:520,delay:i*40,easing:'cubic-bezier(.22,1,.36,1)',fill:'backwards'});
+  });
+});});
+
+/* ---------- Dilekçe formu (form.js) ---------- */
+var form=$('#dilekce');
+form.addEventListener('submit',function(e){
+  e.preventDefault();var hatali=[];
+  function denet(id,kosul,kap){var el=$(id),k=kap||el.closest('.alan');var ok=kosul(el);k.classList.toggle('hata',!ok);el.setAttribute('aria-invalid',!ok);if(!ok)hatali.push(k);}
+  denet('#f-ad',function(el){return el.value.trim().length>2;});
+  denet('#f-eposta',function(el){return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(el.value.trim());});
+  denet('#f-mesaj',function(el){return el.value.trim().length>5;});
+  denet('#f-kvkk',function(el){return el.checked;},$('#kvkk'));
+  var durum=$('#durum');
+  if(hatali.length){
+    hatali.forEach(function(k){k.classList.remove('salla');void k.offsetWidth;k.classList.add('salla');});
+    durum.textContent=hatali.length+' alanda düzeltme gerekiyor.';
+    var ilk=$('input,textarea',hatali[0]);if(ilk)ilk.focus();return;
+  }
+  var t=new Date(),tarih=('0'+t.getDate()).slice(-2)+'.'+('0'+(t.getMonth()+1)).slice(-2)+'.'+t.getFullYear();
+  $('#kase-tarih').textContent=tarih;var kase=$('#kase');kase.classList.remove('basildi');void kase.offsetWidth;kase.classList.add('basildi');
+  durum.textContent='Mesajınız alındı, '+tarih+'. (Demo: hiçbir veri gönderilmedi.)';
+});
+$$('input,textarea',form).forEach(function(el){el.addEventListener('input',function(){var k=el.closest('.alan')||$('#kvkk');if(k.classList.contains('hata')){k.classList.remove('hata');el.removeAttribute('aria-invalid');}});});
+$('#f-kvkk').addEventListener('change',function(){if(this.checked){$('#kvkk').classList.remove('hata');this.removeAttribute('aria-invalid');}});
+
+/* ---------- Hareketi azalt anahtarı ---------- */
+var an=$('#hareket-anahtar');
+function anahtarGuncelle(){an.setAttribute('aria-checked',azalt());}
+an.addEventListener('click',function(){
+  var yeni=!azalt();if(yeni)html.setAttribute('data-motion','reduced');else html.removeAttribute('data-motion');
+  try{localStorage.setItem('ya-hareket',yeni?'azalt':'normal');}catch(e){}
+  anahtarGuncelle();kaydir();
+});
+anahtarGuncelle();
+
+/* ---------- Süreç sahnesi: geometri (mediation.js) ---------- */
+var tA=$('#taraf-a'),tB=$('#taraf-b');
+$('path',tA).setAttribute('d',daire(0,0,46,46,31,.35));$('path',tB).setAttribute('d',daire(0,0,46,46,57,.35));
+$('#halka path').setAttribute('d',daire(400,170,118,104,77,.5));
+
+/* ---------- Kaydırma sahneleri (tek rAF döngüsü) ---------- */
+var ust=$('#ust'),sonY=window.scrollY,bekliyor=false,vh=window.innerHeight;
+var don=$('#muhur-don'),ag=$('#acilis-gorsel'),zc=$('#zaman-cizgi'),pb=$('#portre-buyuyen'),ps=$('#portre-sahne'),sr=$('#surec'),ayrac=$('#ayrac');
+var ilerleme=$('.ilerleme'),cssIlerleme=window.CSS&&CSS.supports&&CSS.supports('animation-timeline: scroll()');
+function ilerlemeOrani(el,bas,bit){var r=el.getBoundingClientRect();return kis((bas-r.top)/((r.height-bit)||1),0,1);}
+function kaydir(){
+  bekliyor=false;var y=window.scrollY,a=azalt();
+  /* A2 başlık */
+  ust.classList.toggle('kagit',y>80);
+  if(!html.classList.contains('menu-acik'))ust.classList.toggle('sakli',y>sonY&&y>240);
+  sonY=y;
+  /* A8 ayraç */
+  ayrac.classList.toggle('goster',y>vh);
+  /* İlerleme çubuğu (CSS desteklemiyorsa) */
+  if(!cssIlerleme)ilerleme.style.transform='scaleX('+(y/((document.documentElement.scrollHeight-vh)||1)).toFixed(4)+')';
+  /* Mühür: kaydırmaya bağlı 0→120° */
+  var hp=kis(y/vh,0,1);
+  don.style.transform=a?'':'rotate('+(hp*120).toFixed(2)+'deg)';
+  /* Açılış paralaksı */
+  ag.style.transform=a?'':'translateY('+(hp*10).toFixed(2)+'%)';
+  /* Zaman çizelgesi çizgisi */
+  var zp=a?1:kis((vh*.75-$('#zaman').getBoundingClientRect().top)/($('#zaman').offsetHeight||1),0,1);
+  var zpath=$('path',zc);if(zpath){zpath.style.strokeDasharray='1';zpath.style.strokeDashoffset=(1-zp).toFixed(4);}
+  /* Galeri paralaksı ±6% */
+  $$('[data-paralaks]').forEach(function(f){var r=f.getBoundingClientRect(),p=kis((vh-r.top)/(vh+r.height),0,1);$('img',f).style.setProperty('--p',a?-6:(-12+p*12).toFixed(2));});
+  /* Büyüyen portre */
+  var pp=a?1:ilerlemeOrani(ps,0,vh),W=window.innerWidth,H=vh,kw=Math.min(340,W*.7),kh=kw*1.25;
+  var e=Math.min(1,pp*1.25),it=((H-kh)/2)*(1-e),iy=((W-kw)/2)*(1-e);
+  pb.style.setProperty('--it',it.toFixed(1)+'px');pb.style.setProperty('--iy',iy.toFixed(1)+'px');
+  ps.style.setProperty('--pp',kis((pp-.55)/.35,0,1).toFixed(3));
+  /* Arabuluculuk süreci */
+  var mobil=window.innerWidth<=900,sp=(a||mobil)?1:ilerlemeOrani(sr,0,vh);
+  var mesafe=Math.min(1,sp/.78),ax=110+(400-58-110)*mesafe,bx=690-(690-(400+58))*mesafe;
+  tA.setAttribute('transform','translate('+ax.toFixed(1)+' 170)');tB.setAttribute('transform','translate('+bx.toFixed(1)+' 170)');
+  var k=$('#kesik');k.setAttribute('x1',(ax+48).toFixed(1));k.setAttribute('x2',(bx-48).toFixed(1));k.style.opacity=mesafe>.97?0:1;
+  var hl=kis((sp-.72)/.2,0,1);$('#halka').style.setProperty('--h',(1-hl).toFixed(3));$('#tutanak').style.setProperty('--t',kis((sp-.86)/.1,0,1));
+  $('#etiket').style.opacity=1-mesafe;
+  var adim=(a||mobil)?-1:Math.min(3,Math.floor(sp*4.2));
+  $$('#adimlar li').forEach(function(li,i){li.classList.toggle('aktif',adim===-1||i===adim);li.classList.toggle('gecti',adim!==-1&&i<adim);});
+}
+window.addEventListener('scroll',function(){if(!bekliyor){bekliyor=true;requestAnimationFrame(kaydir);}},{passive:true});
+window.addEventListener('resize',function(){vh=window.innerHeight;clearTimeout(window.__rz);window.__rz=setTimeout(function(){cizimleriKur();$$('svg[data-ciz]').forEach(function(s){s.classList.add('cizildi');});kaydir();},200);});
+
+/* ---------- Zaman çizelgesi: daktilo yılları (timeline.js) ---------- */
+$$('.durak').forEach(function(d){
+  var y=$('.yil-yaz',d),metin=y.getAttribute('data-yil');
+  if(gozcu&&!azalt())y.textContent='';
+  if(gozcu){var g=new IntersectionObserver(function(k){if(!k[0].isIntersecting)return;g.disconnect();d.classList.add('gorundu');
+    if(azalt()){y.textContent=metin;return;}
+    var i=0;y.classList.add('yaziyor');(function yaz(){y.textContent=metin.slice(0,++i);if(i<metin.length)setTimeout(yaz,60);else setTimeout(function(){y.classList.remove('yaziyor');},500);})();
+  },{rootMargin:'0px 0px -20% 0px'});g.observe(d);}else d.classList.add('gorundu');
+});
+
+/* ---------- Ekip kartları: dokunmatikte görünürken renklen (team.js) ---------- */
+if(!window.matchMedia('(hover:hover)').matches&&gozcu){
+  var tk=new IntersectionObserver(function(k){k.forEach(function(e){e.target.classList.toggle('renkli',e.isIntersecting);});},{rootMargin:'-30% 0px -30% 0px'});
+  $$('.uye').forEach(function(u){tk.observe(u);});
+}
+
+/* ---------- Başlat ---------- */
+cizimleriKur();
+$$('[data-anim="reveal"],.el.ciz,.harita,#dev-logo').forEach(gozle);
+$$('.zaman-cizgi').forEach(function(s){s.classList.remove('ciz');}); /* bu çizgi kaydırmaya bağlı */
+kaydir();
+setTimeout(function(){$('#ana').classList.add('yuklendi');
+  /* açılış altı çizgisi ve mühür halkası: ilk ekranda, gecikmeli */
+  $$('.acilis .el.ciz').forEach(function(s){s.classList.add('cizildi');});},60);
+})();
+</script>
+</body>
+</html>
