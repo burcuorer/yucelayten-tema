@@ -203,6 +203,7 @@ add_shortcode(
 					<li>Av. Yücel Ayten</li>
 					<li><?php echo yat_bilgi_html( 'baro' ); // phpcs:ignore ?> Barosu · Sicil No <?php echo yat_bilgi_html( 'yucel_baro_sicil' ); // phpcs:ignore ?></li>
 					<li>Arabulucu Sicil No <?php echo yat_bilgi_html( 'arabulucu_sicil' ); // phpcs:ignore ?></li>
+					<li><?php echo esc_html( yat_bilgi( 'vergi' ) ); ?></li>
 				</ul>
 			</div>
 			<div>
@@ -210,7 +211,10 @@ add_shortcode(
 				<ul>
 					<li><?php echo esc_html( yat_bilgi( 'adres_1' ) ); ?><br><?php echo esc_html( yat_bilgi( 'adres_3' ) ); ?></li>
 					<li><a class="bag" href="tel:<?php echo esc_attr( yat_bilgi( 'telefon_link' ) ); ?>"><?php echo esc_html( yat_bilgi( 'telefon' ) ); ?></a></li>
-					<?php if ( yat_bilgi( 'eposta' ) ) : ?><li><?php echo yat_bilgi_html( 'eposta' ); // phpcs:ignore ?></li><?php endif; ?>
+					<li><a class="bag" href="tel:<?php echo esc_attr( yat_bilgi( 'cep_link' ) ); ?>"><?php echo esc_html( yat_bilgi( 'cep' ) ); ?></a> · Faks <?php echo esc_html( yat_bilgi( 'faks' ) ); ?></li>
+					<li><a class="bag" href="mailto:<?php echo esc_attr( yat_bilgi( 'eposta' ) ); ?>"><?php echo esc_html( yat_bilgi( 'eposta' ) ); ?></a></li>
+					<li>KEP: <?php echo esc_html( yat_bilgi( 'kep' ) ); ?></li>
+					<li><?php echo esc_html( yat_bilgi( 'calisma_saatleri' ) ); ?></li>
 				</ul>
 			</div>
 			<div>
@@ -641,11 +645,13 @@ function yat_iletisim_bilgileri_html() {
 	$satirlar = array(
 		'Adres'   => esc_html( yat_bilgi( 'adres_1' ) . ', ' . yat_bilgi( 'adres_2' ) . ', ' . yat_bilgi( 'adres_3' ) ),
 		'Telefon' => '<a class="bag" href="tel:' . esc_attr( yat_bilgi( 'telefon_link' ) ) . '">' . esc_html( yat_bilgi( 'telefon' ) ) . '</a>',
+		'Cep'     => '<a class="bag" href="tel:' . esc_attr( yat_bilgi( 'cep_link' ) ) . '">' . esc_html( yat_bilgi( 'cep' ) ) . '</a>',
+		'Faks'    => esc_html( yat_bilgi( 'faks' ) ),
 		'Saatler' => yat_bilgi_html( 'calisma_saatleri' ),
 		'Ulaşım'  => esc_html( yat_bilgi( 'ulasim' ) ),
 	);
 	if ( yat_bilgi( 'eposta' ) ) {
-		$satirlar['E-posta'] = yat_bilgi_html( 'eposta' );
+		$satirlar['E-posta'] = '<a class="bag" href="mailto:' . esc_attr( yat_bilgi( 'eposta' ) ) . '">' . esc_html( yat_bilgi( 'eposta' ) ) . '</a><br><a class="bag" href="mailto:' . esc_attr( yat_bilgi( 'eposta_2' ) ) . '">' . esc_html( yat_bilgi( 'eposta_2' ) ) . '</a>';
 	}
 	if ( yat_bilgi( 'kep' ) ) {
 		$satirlar['KEP'] = yat_bilgi_html( 'kep' );
@@ -688,9 +694,10 @@ add_shortcode(
 	function () {
 		yat_js( 'timeline' );
 		$duraklar = array(
-			array( '1990', 'Büro', 'Av. Yücel Ayten, Kasım 1990\'da İstanbul\'da serbest avukat olarak çalışmaya başladı.' ),
-			array( '2018', 'Ekip', 'Av. Tuğba Siner büroya katıldı.' ),
-			array( '2025', 'Arabuluculuk', 'Yücel Ayten Arabuluculuk Bürosu çalışmaya başladı.' ),
+			array( '1989', 'Mezuniyet', 'Av. Yücel Ayten, Marmara Üniversitesi Hukuk Fakültesi\'nden mezun oldu.' ),
+			array( '1990', 'Büro', 'İstanbul Barosu\'na kaydoldu ve İstanbul\'da serbest avukat olarak çalışmaya başladı.' ),
+			array( '2020', 'Ekip', 'Stajını büroda tamamlayan Av. Tuğba avukatlık ruhsatını aldı.' ),
+			array( '2025', 'Arabuluculuk', 'Av. Yücel Ayten, 9 Ocak 2025\'te arabulucular siciline kaydoldu.' ),
 		);
 		$li = '';
 		foreach ( $duraklar as $d ) {
@@ -749,6 +756,8 @@ add_shortcode(
 			. '<div><dt>Arabulucu</dt><dd>Av. Yücel Ayten</dd></div>'
 			. '<div><dt>Büro</dt><dd>' . esc_html( yat_bilgi( 'arabuluculuk_adi' ) ) . '</dd></div>'
 			. '<div><dt>Sicil No</dt><dd>' . yat_bilgi_html( 'arabulucu_sicil' ) . '</dd></div>'
+			. '<div><dt>Sicile kayıt</dt><dd>' . esc_html( yat_bilgi( 'arabulucu_kayit' ) ) . '</dd></div>'
+			. '<div><dt>Kurum</dt><dd>' . esc_html( yat_bilgi( 'arabulucu_kurum' ) ) . '</dd></div>'
 			. '<div><dt>Adres</dt><dd>' . esc_html( yat_bilgi( 'adres_1' ) . ', ' . yat_bilgi( 'adres_3' ) ) . '</dd></div>'
 			. '<div><dt>Telefon</dt><dd><a class="bag" href="tel:' . esc_attr( yat_bilgi( 'telefon_link' ) ) . '">' . esc_html( yat_bilgi( 'telefon' ) ) . '</a></dd></div>'
 			. '</dl>';

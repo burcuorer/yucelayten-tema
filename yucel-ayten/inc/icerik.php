@@ -28,76 +28,75 @@ function yat_menu() {
 /**
  * Çalışma alanları. Anahtar = sayfa kısa adı (slug) = makale kategorisi.
  * deri/etiket: assets/images/doku/deri-*.jpg · h/w: cilt boyu (px) · s: yatay etiketin iki satırı.
- * Vergi, ceza ve deniz hukuku müşteri onayı bekliyor; eklenmedi.
+ * Revizyon 5: müşterinin verdiği liste ve sıra. Sitede "uzman/uzmanlık" kelimesi kullanılmaz.
  */
 function yat_alanlar() {
 	return array(
-		'saglik-hukuku'          => array(
-			'ad'     => 'Sağlık Hukuku',
-			's'      => array( 'Sağlık', 'Hukuku' ),
-			'deri'   => 'lacivert', 'etiket' => 'bordo', 'h' => 338, 'w' => 74,
+		'vergi-ve-gumruk-hukuku' => array(
+			'ad'     => 'Vergi ve Gümrük Hukuku',
+			's'      => array( 'Vergi', 'Gümrük' ),
+			'deri'   => 'lacivert', 'etiket' => 'bordo', 'h' => 348, 'w' => 88,
 			'one'    => true,
-			'gorsel' => 'alan-saglik-hukuku.jpg',
-			'kisa'   => 'Sağlık hizmetlerinden doğan hukuki ilişkiler, hasta hakları ve sağlık kuruluşlarına ilişkin mevzuat.',
-			'liste'  => array( 'Tıbbi uygulamadan doğan tazminat talepleri', 'Hasta hakları ve aydınlatılmış onam', 'Sağlık kuruluşlarının mevzuata uyumu ve sözleşmeleri', 'Sağlık meslek mensuplarına hukuki danışmanlık' ),
+			'gorsel' => 'alan-vergi-gumruk.jpg',
+			'kisa'   => 'Vergi ve gümrük mevzuatından doğan yükümlülükler, idari süreçler ve uyuşmazlıklar.',
+			'liste'  => array( 'Vergi incelemeleri ve tarhiyat süreçleri', 'Uzlaşma başvuruları ve vergi davaları', 'Gümrük vergileri ve gümrük işlemlerinden doğan uyuşmazlıklar', 'Vergi ve gümrük mevzuatına ilişkin danışmanlık' ),
 		),
-		'sigorta-hukuku'         => array(
-			'ad'     => 'Sigorta Hukuku',
-			's'      => array( 'Sigorta', 'Hukuku' ),
-			'deri'   => 'kahve', 'etiket' => 'yesil', 'h' => 318, 'w' => 70,
-			'one'    => true,
-			'gorsel' => 'alan-sigorta-hukuku.jpg',
-			'kisa'   => 'Sigorta sözleşmelerinden doğan hak ve yükümlülükler, tazminat talepleri ve sigorta şirketleriyle yürütülen süreçler.',
-			'liste'  => array( 'Poliçe ve genel şartların incelenmesi', 'Hasar ve tazminat taleplerinin takibi', 'Rücu davaları', 'Sigorta Tahkim Komisyonu başvuruları' ),
-		),
-		'borclar-ve-sozlesmeler' => array(
-			'ad'     => 'Borçlar ve Sözleşmeler',
-			's'      => array( 'Borçlar', 'Sözleşmeler' ),
-			'deri'   => 'bordo', 'etiket' => 'lacivert', 'h' => 300, 'w' => 82,
-			'gorsel' => 'alan-borclar-sozlesmeler.jpg',
-			'kisa'   => 'Sözleşmelerin hazırlanması, incelenmesi ve sözleşmeden doğan uyuşmazlıklar.',
-			'liste'  => array( 'Sözleşme hazırlama ve inceleme', 'Alacak ve tazminat davaları', 'İhtarname ve sulh görüşmeleri' ),
-		),
-		'ticaret-ve-sirketler'   => array(
-			'ad'     => 'Ticaret ve Şirketler',
-			's'      => array( 'Ticaret', 'Şirketler' ),
-			'deri'   => 'yesil', 'etiket' => 'bordo', 'h' => 326, 'w' => 72,
-			'gorsel' => 'alan-ticaret-sirketler.jpg',
-			'kisa'   => 'Şirket kuruluşu, ortaklık ilişkileri ve ticari uyuşmazlıklarda danışmanlık ve dava takibi.',
+		'ticaret-hukuku'         => array(
+			'ad'     => 'Ticaret Hukuku',
+			's'      => array( 'Ticaret', 'Hukuku' ),
+			'deri'   => 'yesil', 'etiket' => 'bordo', 'h' => 326, 'w' => 74,
+			'gorsel' => 'alan-ticaret.jpg',
+			'kisa'   => 'Şirketler, ticari sözleşmeler ve ticari ilişkilerden doğan uyuşmazlıklarda danışmanlık ve dava takibi.',
 			'liste'  => array( 'Şirket kuruluşu ve esas sözleşme değişiklikleri', 'Genel kurul ve ortaklar arası uyuşmazlıklar', 'Ticari sözleşmeler ve alacak davaları' ),
 		),
-		'icra-ve-iflas'          => array(
-			'ad'     => 'İcra ve İflas',
-			's'      => array( 'İcra', 'İflas' ),
-			'deri'   => 'taba', 'etiket' => 'lacivert', 'h' => 282, 'w' => 64,
-			'gorsel' => 'alan-icra-iflas.jpg',
-			'kisa'   => 'Alacakların icra yoluyla takibi ve icra hukukundan doğan uyuşmazlıklar.',
-			'liste'  => array( 'İlamlı ve ilamsız takipler', 'İtirazın iptali ve menfi tespit davaları', 'Haciz ve satış süreçleri' ),
-		),
-		'gayrimenkul-ve-imar'    => array(
-			'ad'     => 'Gayrimenkul ve İmar',
-			's'      => array( 'Gayrimenkul', 'İmar' ),
-			'deri'   => 'kahve', 'etiket' => 'bordo', 'h' => 310, 'w' => 84,
-			'gorsel' => 'alan-gayrimenkul-imar.jpg',
+		'gayrimenkul-hukuku'     => array(
+			'ad'     => 'Gayrimenkul Hukuku',
+			's'      => array( 'Gayrimenkul', 'Hukuku' ),
+			'deri'   => 'kahve', 'etiket' => 'yesil', 'h' => 312, 'w' => 82,
+			'gorsel' => 'alan-gayrimenkul.jpg',
 			'kisa'   => 'Taşınmaz mülkiyeti, kira ilişkileri ve imar mevzuatından doğan uyuşmazlıklar.',
-			'liste'  => array( 'Tapu iptali ve tescil davaları', 'Kira tespit ve tahliye süreçleri', 'Kat mülkiyetinden doğan uyuşmazlıklar', 'İmar mevzuatı ve kültür varlıklarının korunmasına ilişkin işlemler' ),
+			'liste'  => array( 'Tapu iptali ve tescil davaları', 'Kira tespit ve tahliye süreçleri', 'Kat mülkiyetinden doğan uyuşmazlıklar', 'İmar mevzuatına ilişkin işlemler' ),
 		),
-		'miras'                  => array(
-			'ad'     => 'Miras',
-			's'      => array( 'Miras', '' ),
-			'deri'   => 'bordo', 'etiket' => 'yesil', 'h' => 272, 'w' => 60,
+		'aile-hukuku'            => array(
+			'ad'     => 'Aile Hukuku',
+			's'      => array( 'Aile', 'Hukuku' ),
+			'deri'   => 'bordo', 'etiket' => 'lacivert', 'h' => 296, 'w' => 68,
+			'gorsel' => 'alan-aile.jpg',
+			'kisa'   => 'Boşanma, velayet, nafaka ve mal rejimine ilişkin süreçler.',
+			'liste'  => array( 'Anlaşmalı ve çekişmeli boşanma', 'Velayet ve kişisel ilişki düzenlenmesi', 'Nafaka talepleri', 'Mal rejiminin tasfiyesi' ),
+		),
+		'miras-hukuku'           => array(
+			'ad'     => 'Miras Hukuku',
+			's'      => array( 'Miras', 'Hukuku' ),
+			'deri'   => 'taba', 'etiket' => 'bordo', 'h' => 284, 'w' => 64,
 			'gorsel' => 'alan-miras.jpg',
 			'kisa'   => 'Mirasçılık belgesi, vasiyetname ve mirasın paylaşımı.',
 			'liste'  => array( 'Mirasçılık belgesi', 'Vasiyetname düzenlenmesi ve iptali', 'Ortaklığın giderilmesi', 'Tenkis davaları' ),
 		),
-		'tuketici'               => array(
-			'ad'     => 'Tüketici',
-			's'      => array( 'Tüketici', '' ),
-			'deri'   => 'lacivert', 'etiket' => 'taba', 'h' => 294, 'w' => 66,
+		'fon-davalari'           => array(
+			'ad'     => 'Fon Davaları',
+			's'      => array( 'Fon', 'Davaları' ),
+			'deri'   => 'lacivert', 'etiket' => 'taba', 'h' => 302, 'w' => 66,
+			'gorsel' => 'alan-fon.jpg',
+			'kisa'   => '[Fon davalarının kapsamı Yücel Bey tarafından netleştirilecek.]',
+			'liste'  => array( '[Bu alandaki çalışmalar bilgi gelince yazılacak.]' ),
+		),
+		'spk-mevzuati'           => array(
+			'ad'     => 'SPK Mevzuatı',
+			's'      => array( 'SPK', 'Mevzuatı' ),
+			'deri'   => 'yesil', 'etiket' => 'taba', 'h' => 318, 'w' => 70,
+			'gorsel' => 'alan-spk.jpg',
+			'kisa'   => 'Sermaye piyasası mevzuatına ilişkin danışmanlık ve sermaye piyasası işlemlerinden doğan uyuşmazlıklar.',
+			'liste'  => array( 'Sermaye piyasası mevzuatına uyum', 'Yatırımcı ile aracı kurum arasındaki uyuşmazlıklar', 'Sermaye Piyasası Kurulu nezdindeki süreçler' ),
+		),
+		'sigorta-hukuku'         => array(
+			'ad'     => 'Sigorta Hukuku',
+			's'      => array( 'Sigorta', 'Hukuku' ),
+			'deri'   => 'kahve', 'etiket' => 'lacivert', 'h' => 290, 'w' => 72,
 			'yasli'  => true,
-			'gorsel' => 'alan-tuketici.jpg',
-			'kisa'   => 'Tüketici işlemlerinden doğan uyuşmazlıklar ve tüketici hakem heyeti başvuruları.',
-			'liste'  => array( 'Ayıplı mal ve hizmetten doğan talepler', 'Tüketici hakem heyeti başvuruları', 'Tüketici mahkemelerindeki davalar' ),
+			'gorsel' => 'alan-sigorta.jpg',
+			'kisa'   => 'Sigorta sözleşmelerinden doğan hak ve yükümlülükler ile tazminat talepleri.',
+			'liste'  => array( 'Poliçe ve genel şartların incelenmesi', 'Hasar ve tazminat taleplerinin takibi', 'Rücu davaları', 'Sigorta Tahkim Komisyonu başvuruları' ),
 		),
 	);
 }
@@ -132,19 +131,21 @@ function yat_ekip() {
 			'buyuk'   => 'yucel-ayten-portre-kutuphane.jpg',
 			'alt'     => 'Av. Yücel Ayten, bürosunda',
 			'icerik'  => array(
-				'Marmara Üniversitesi Hukuk Fakültesi\'nden [bilgi anahtar="yucel_mezuniyet"] yılında mezun oldu. 1990 yılından bu yana İstanbul\'da serbest avukat olarak çalışıyor.',
-				'Sağlık hukuku ve sigorta hukuku başta olmak üzere borçlar ve sözleşmeler, ticaret ve şirketler, icra ve gayrimenkul hukuku alanlarında danışmanlık ve dava takibi yürütüyor. 2025 yılından bu yana arabulucu olarak da görev yapıyor.',
+				'Marmara Üniversitesi Hukuk Fakültesi\'nden [bilgi anahtar="yucel_mezuniyet"] yılında mezun oldu; 1990 yılından bu yana İstanbul Barosu\'na kayıtlı olarak avukatlık yapıyor.',
+				'Butik bir yapı olarak kurduğu Yücel Ayten Hukuk Bürosu\'nda, otuz yılı aşan meslek birikimiyle vergi ve gümrük hukuku başta olmak üzere ticaret, gayrimenkul, aile ve miras hukuku, sermaye piyasası mevzuatı ve sigorta hukuku alanlarında danışmanlık ve dava takibi yürütüyor. 2025 yılından bu yana Adalet Bakanlığı arabulucular siciline kayıtlı arabulucu olarak da görev yapıyor.',
+				'Diller: Türkçe, İngilizce',
 				'[bilgi anahtar="baro"] Barosu Sicil No: [bilgi anahtar="yucel_baro_sicil"] · Arabulucu Sicil No: [bilgi anahtar="arabulucu_sicil"]',
 			),
 		),
-		'tugba-siner' => array(
-			'ad'      => 'Av. Tuğba Siner',
-			'unvan'   => 'Avukat',
-			'gorsel'  => 'ekip-tugba-siner.jpg',
-			'alt'     => 'Av. Tuğba Siner',
+		'tugba'       => array(
+			'ad'      => 'Av. Tuğba [Soyadı]',
+			'unvan'   => 'İş birliği yapan avukat',
+			'gorsel'  => 'ekip-tugba.jpg',
+			'alt'     => 'Av. Tuğba',
 			'icerik'  => array(
-				'2017 yılında İstanbul Üniversitesi Hukuk Fakültesi\'nden mezun oldu. 2018 yılından bu yana Yücel Ayten Hukuk Bürosu\'nda avukat olarak çalışıyor. [Çalıştığı alanlar.]',
-				'[bilgi anahtar="baro"] Barosu Sicil No: [bilgi anahtar="tugba_baro_sicil"]',
+				'2018 yılında İstanbul Üniversitesi Hukuk Fakültesi\'nden mezun oldu. Yasal stajını Yücel Ayten Hukuk Bürosu\'nda tamamlayarak Ocak 2020\'de avukatlık ruhsatını aldı. 2023 yılında Manisa\'da kendi hukuk ofisini kurdu; Yücel Ayten Hukuk Bürosu ile iş birliği içinde çalışmalarını sürdürüyor.',
+				'Diller: Türkçe, İngilizce',
+				'[bilgi anahtar="tugba_baro"] Barosu Sicil No: [bilgi anahtar="tugba_baro_sicil"]',
 			),
 		),
 		'yeni-uye'    => array(
@@ -216,7 +217,7 @@ function yat_sayfalar() {
 			yat_b_giris( 'Yücel Ayten Hukuk Bürosu, Av. Yücel Ayten tarafından 1990 yılında İstanbul\'da kuruldu. Büro, bireylere ve kurumlara avukatlık ve hukuki danışmanlık hizmeti veriyor; 2025 yılından bu yana arabuluculuk alanında da çalışıyor.' )
 			. yat_b_bolum( 'yat_zaman_cizelgesi' )
 			. yat_b_h( 'Çalışma anlayışı' )
-			. yat_b_p( '[Büronun çalışma anlayışını anlatan kısa metin Yücel Bey tarafından yazılacak.]' )
+			. yat_b_p( 'Yücel Ayten Hukuk Bürosu, 1990\'dan bu yana İstanbul\'da hizmet veren butik bir hukuk bürosudur. Yıllara yayılan meslek birikimiyle müvekkillerine hukukun geniş bir alanında danışmanlık ve dava takibi hizmeti sunar; vergi ve gümrük hukuku büronun öncelikli çalışma alanıdır. Büroda Türkçe ve İngilizce çalışılır.' )
 			. yat_b_bolum( 'yat_ofis_galerisi' ),
 	);
 
@@ -246,7 +247,7 @@ function yat_sayfalar() {
 		'baslik' => 'Çalışma Alanları',
 		'ozet'   => 'Büronun çalıştığı hukuk alanları.',
 		'sira'   => 3,
-		'icerik' => yat_b_giris( 'Büronun çalışmalarında sağlık hukuku ve sigorta hukuku öne çıkar. Aşağıdaki fihristte her alan için kısa bir açıklama yer alır.' ) . yat_b_bolum( 'yat_fihrist' ),
+		'icerik' => yat_b_giris( 'Büronun öncelikli çalışma alanı vergi ve gümrük hukukudur. Aşağıdaki fihristte her alan için kısa bir açıklama yer alır.' ) . yat_b_bolum( 'yat_fihrist' ),
 	);
 	$i = 0;
 	foreach ( yat_alanlar() as $slug => $a ) {
@@ -265,7 +266,7 @@ function yat_sayfalar() {
 		'ozet'   => 'Arabuluculuk nedir, nasıl işler.',
 		'sira'   => 4,
 		'icerik' =>
-			yat_b_giris( 'Av. Yücel Ayten, 2025 yılından bu yana Yücel Ayten Arabuluculuk Bürosu\'nda arabulucu olarak görev yapıyor.' )
+			yat_b_giris( 'Av. Yücel Ayten, 9 Ocak 2025\'ten bu yana Adalet Bakanlığı arabulucular siciline kayıtlı arabulucudur (Sicil No 45886). Arabuluculuk hizmeti verilen uyuşmazlıklar, büronun çalışma alanlarıyla aynıdır.' )
 			. yat_b_h( 'Arabuluculuk nedir' )
 			. yat_b_p( 'Arabuluculuk, tarafların uyuşmazlıklarını tarafsız ve bağımsız bir arabulucunun katılımıyla görüşerek kendilerinin çözmeye çalıştıkları bir yöntemdir (6325 sayılı Hukuk Uyuşmazlıklarında Arabuluculuk Kanunu). Arabulucu karar vermez; tarafların iletişim kurmasına ve çözüm üretmesine yardımcı olur.' )
 			. yat_b_h( 'Zorunlu ve isteğe bağlı arabuluculuk' )
@@ -326,8 +327,8 @@ function yat_ornek_yazilar() {
 	$govde = yat_b_p( '[Bu yazının metni Yücel Bey tarafından hazırlanacak.]' )
 		. yat_b_p( 'Bu yazı, makale sayfasının düzenini göstermek için eklenmiş geçici bir metindir. Gerçek yazı eklendiğinde bu yazı silinebilir.' );
 	return array(
-		array( 'Yer tutucu yazı: Tıbbi müdahalede aydınlatılmış onam', 'saglik-hukuku', $govde ),
-		array( 'Yer tutucu yazı: Sigorta tazminatı başvurusunda temel adımlar', 'sigorta-hukuku', $govde ),
-		array( 'Yer tutucu yazı: Kira uyuşmazlıklarında arabuluculuk', 'gayrimenkul-ve-imar', $govde ),
+		array( 'Yer tutucu yazı: Vergi incelemesinde uzlaşma süreci', 'vergi-ve-gumruk-hukuku', $govde ),
+		array( 'Yer tutucu yazı: Mirasçılık belgesi nasıl alınır', 'miras-hukuku', $govde ),
+		array( 'Yer tutucu yazı: Kira uyuşmazlıklarında arabuluculuk', 'gayrimenkul-hukuku', $govde ),
 	);
 }

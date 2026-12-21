@@ -12,7 +12,8 @@
  *
  * Sayfa içeriğine doğrudan yazılmış yer tutucular (WordPress panelinden düzenlenir):
  * - Ekip > Yeni Üye sayfası: başlık "[Ad Soyad]", özet "[Avukat / Stajyer Avukat]", biyografi metni.
- * - Ekip > Tuğba Siner: "[Çalıştığı alanlar.]"
+ * - Ekip > Tuğba: yeni soyadı "[Soyadı]" ve Manisa Barosu sicil no.
+ * - Çalışma Alanları > Fon Davaları: kapsam metni.
  * - Hakkımızda: "Çalışma anlayışı" metni.
  * - KVKK, Çerez Politikası, Yasal Uyarı sayfalarının metinleri.
  * - Makaleler: 3 adet "Yer tutucu yazı".
@@ -41,20 +42,29 @@ function yat_bilgiler() {
 		'telefon'            => '0212 296 59 39',
 		'telefon_link'       => '+902122965939',
 		'adres_1'            => 'Abide-i Hürriyet Cad. No: 177',
-		'adres_2'            => 'Abide Palas Apt., Kat 2, Daire 8', // Kat bilgisi teyit edilecek.
+		'adres_2'            => 'Abide Palas Apt., Kat 2, Daire 8',
 		'adres_3'            => '34381 Şişli / İstanbul',
 		'ulasim'             => 'M2 ve M7 metro hatları · Şişli durağına yaklaşık 60 m',
 		'harita_url'         => 'https://yandex.com.tr/maps/org/yucel_ayten_hukuk_burosu/96076611568/',
 
-		// Bekleyen bilgiler (müşteriden gelecek).
-		'baro'               => '[Baro]',
-		'yucel_baro_sicil'   => '[—]',
-		'yucel_mezuniyet'    => '[yıl]',
-		'arabulucu_sicil'    => '[—]',
-		'tugba_baro_sicil'   => '[—]',
-		'calisma_saatleri'   => '[Çalışma günleri ve saatleri]',
-		'eposta'             => '', // Sitede gösterilecek e-posta gelince yazılır. info@ kullanılmayacak.
-		'kep'                => '', // KEP adresi gelince yazılır.
+		// Revizyon 5 ile teyit edildi (18.12.2026).
+		'baro'               => 'İstanbul',
+		'yucel_baro_sicil'   => '16934',
+		'yucel_mezuniyet'    => '1989',
+		'arabulucu_sicil'    => '45886',
+		'arabulucu_kayit'    => '09.01.2025',
+		'arabulucu_kurum'    => 'T.C. Adalet Bakanlığı Hukuk İşleri Genel Müdürlüğü Arabuluculuk Daire Başkanlığı',
+		'tugba_ad'           => 'Av. Tuğba [Soyadı]',
+		'tugba_baro'         => 'Manisa',
+		'tugba_baro_sicil'   => '[Sicil no]',
+		'calisma_saatleri'   => 'Pazartesi – Cuma, 09.00 – 18.00',
+		'cep'                => '0532 243 79 27',
+		'cep_link'           => '+905322437927',
+		'faks'               => '0212 291 07 27',
+		'eposta'             => 'yucelayten@gmail.com',
+		'eposta_2'           => 'av.yucelayten@gmail.com',
+		'kep'                => 'yucel.ayten.1@hs01.kep.tr',
+		'vergi'              => 'Şişli Vergi Dairesi · 1250026400',
 
 		// İletişim formu mesajlarının gideceği adres. Boşsa WordPress yönetici e-postası kullanılır.
 		// Gerçek adres repoya yazılmaz; panelden yönetici e-postası ayarlanır.
